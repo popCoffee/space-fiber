@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Race: predict, then reveal</title>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1d1d1b; --muted:#6b6a65; --line:#dedbd2; --card:#fff; --accent:#1f5fa8; --good:#2f7d4f; --bad:#a8432f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --fg:#ecebe6; --muted:#a3a19a; --line:#34332f; --card:#1e1e1c; --accent:#7fb0ea; --good:#7cc59a; --bad:#e49a87; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .bar { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0 18px; border-bottom:1px solid var(--line); margin-bottom:20px; color:var(--muted); font-size:.95rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 18px 14px; margin:0 0 16px; }
+  .card h2 { font-size:1.05rem; margin:0 0 10px; }
+  .tag { font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  .opts { display:grid; gap:8px; margin:8px 0 4px; }
+  button.opt { text-align:left; font:inherit; color:inherit; background:transparent; border:1px solid var(--line); border-radius:8px; padding:9px 12px; cursor:pointer; }
+  button.opt:hover:not(:disabled) { border-color:var(--accent); }
+  button.opt:disabled { cursor:default; }
+  button.opt.right { border-color:var(--good); color:var(--good); font-weight:600; }
+  button.opt.wrong { border-color:var(--bad); color:var(--bad); text-decoration:line-through; }
+  .reveal { display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); }
+  .card.done .reveal { display:block; }
+  .reveal p { margin:0 0 6px; }
+  .reveal .use { font-weight:600; }
+  a { color:var(--accent); }
+  .lab label { display:block; margin:8px 0 4px; }
+  input[type=range] { width:100%; }
+  .readout { font-variant-numeric:tabular-nums; font-size:1.1rem; margin:6px 0; }
+  .note { color:var(--muted); font-size:.9rem; }
+  button.reset { font:inherit; color:var(--accent); background:none; border:0; cursor:pointer; padding:0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Space Race: predict, then reveal</h1>
+  <p class="sub">Ten questions on how the match works, framed on New Atlantis. Choose an answer before reading the explanation. Details and sources are in <a href="space-race-playbook.md">the playbook</a>.</p>
+  <div class="bar"><span id="score">0 of 0 answered</span><button class="reset" id="reset" type="button">Start over</button></div>
+  <div id="cards"></div>
+
+  <section class="card lab" aria-labelledby="lab-title">
+    <span class="tag">Try it</span>
+    <h2 id="lab-title">Which orbit does a launch azimuth from Atacama give?</h2>
+    <p class="note">cos(inclination) = cos(latitude) × sin(azimuth), latitude −23.863°, allowed azimuth 40–185°.</p>
+    <label for="az">Launch azimuth: <strong id="azv">90</strong>°</label>
+    <input id="az" type="range" min="40" max="185" step="1" value="90">
+    <p class="readout" id="inc"></p>
+    <p class="note" id="incnote"></p>
+  </section>
+</main>
+<script>
+const CARDS = [
+  { tag:"Scoring", q:"What does the leaderboard rank teams by?",
+    opts:["Milestones reached, such as first orbit","Net economic value at match end","A judges' score combined with revenue"], a:1,
+    why:"The event API says scoring is net economic value at match end. NEV counts cash, escrow, off-Earth infrastructure at 1.10× while active, fleets and stockpiles, minus credit debt.",
+    use:"Every action should answer: does this raise NEV by the end, or does it leak cash?" },
+  { tag:"Money", q:"Our company sits idle. What happens to cash?",
+    opts:["It drains slowly through upkeep","It stays flat; if it falls, something is paying","It earns interest"], a:1,
+    why:"An organizer confirmed an idle company stays flat. Common leaks are polling state endpoints beyond the free allowance ($150–$25,000 per extra call), downlink at $180 per MB and test stand runs.",
+    use:"Read state from our own database and use the free whoami call for cash." },
+  { tag:"Actions", q:"The action API returns HTTP 200. Did the action happen?",
+    opts:["Yes, 200 means executed","No, it was only queued; the action receipt on the stream confirms it","Only if the response says deduplicated: false"], a:1,
+    why:"HTTP 200 means queued. Execution is confirmed by an action_receipt packet on the stream. Resending with the same idempotency_key returns deduplicated: true instead of a second order.",
+    use:"Mark a proposal done only when its receipt arrives. Reuse the same key after a crash." },
+  { tag:"Orbit", q:"What is the lowest orbital inclination a launch from Atacama can reach directly?",
+    opts:["0°, the equator","About 23.9°","About 54°"], a:1,
+    why:"Inclination can never be below the launch latitude, 23.9° here, reached by launching due east. Getting to an equatorial orbit then costs about 3.2 km/s of plane change in low orbit.",
+    use:"Launch at azimuth near 90° unless the target node needs another plane. Use the slider below." },
+  { tag:"Flight code", q:"The ascent program never sets throttle to 0. What happens?",
+    opts:["The sim cuts the engine at orbit","The engine burns until propellant runs out and apoapsis overshoots","The flight is rejected before launch"], a:1,
+    why:"There is no automatic engine cutoff. The program must set throttle to 0 when apoapsis reaches the target, coast and then circularize at apoapsis.",
+    use:"Write the ascent as a state machine in mem: vertical, kick, gravity turn, cutoff, coast, circularize." },
+  { tag:"Testing", q:"Which of these costs money on the test stand?",
+    opts:["A compile error","A runtime error during the run","Neither"], a:1,
+    why:"Compile errors return 400 and are free. A run that fails at runtime is still charged: $2,000 per flight run and $750 per autonomy run. Automatic retries can charge twice.",
+    use:"Lint and run the local RK4 twin first. Pay for one stand run only when the local run passes." },
+  { tag:"Propellant", q:"We have spare liquid hydrogen. Is it a good idea to keep it in storage?",
+    opts:["Yes, it is the highest-performance fuel","No, it boils off every tick; store water and electrolyse late","Only in a shaded tank"], a:1,
+    why:"The catalog lists 0.0022 boil-off per tick for liquid hydrogen. Water ice keeps. Electrolysis turns it into oxygen and hydrogen when needed.",
+    use:"Keep hydrogen only for imminent burns. Use methane and oxygen for long coasts." },
+  { tag:"Submission", q:"What must we submit by the cutoff?",
+    opts:["The private repo link and a slide deck","A public GitHub repo, a video of 60 seconds or less, and architecture notes up to 2,000 characters","Only the company ID; the leaderboard does the rest"], a:1,
+    why:"The event API lists the three asks, submitted via POST /v1/company/submission, the submit_project MCP tool or the console. Our repo is private today.",
+    use:"Decide as a team to make the repo public. Check history for secrets first." },
+  { tag:"Business", q:"Which revenue needs no new hardware?",
+    opts:["Asteroid platinum","Earth pad tariffs, rideshare contracts and market orders","Zero-g semiconductors"], a:1,
+    why:"Rivals can lease our pad through a tariff, and contracts and market orders use what we already have. Zero-g goods need an orbital shipyard. Asteroid metals are a long-horizon bet.",
+    use:"Pick near-term revenue first. Compare each idea against its build cost in NEV terms." },
+  { tag:"Time", q:"How long is one tick, and how long is the match?",
+    opts:["1 second; 25,200 ticks","2.5 seconds; 10,080 ticks, about 7 hours","10 seconds; 2,520 ticks"], a:1,
+    why:"The event API gives tick_ms 2500 and 10,080 match ticks. Each tick is 8.64 simulated hours. Some pages still say 1 second.",
+    use:"Size loops and budgets with 2.5 s ticks. The server keeps the last 32 ticks, so record every packet." }
+];
+const KEY = "space-race-learning-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+const root = document.getElementById("cards");
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function render() {
+  root.innerHTML = "";
+  CARDS.forEach((c, i) => {
+    const card = document.createElement("section");
+    card.className = "card";
+    const picked = state[i];
+    card.innerHTML = `<span class="tag">${c.tag}</span><h2>${i + 1}. ${c.q}</h2><div class="opts"></div>
+      <div class="reveal"><p>${c.why}</p><p class="use">${c.use}</p></div>`;
+    const opts = card.querySelector(".opts");
+    c.opts.forEach((o, j) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = o;
+      if (picked !== undefined) {
+        b.disabled = true;
+        if (j === c.a) b.classList.add("right");
+        else if (j === picked) b.classList.add("wrong");
+      }
+      b.addEventListener("click", () => { state[i] = j; save(); render(); });
+      opts.appendChild(b);
+    });
+    if (picked !== undefined) card.classList.add("done");
+    root.appendChild(card);
+  });
+  const answered = Object.keys(state).length;
+  const right = Object.entries(state).filter(([i, j]) => CARDS[i] && CARDS[i].a === j).length;
+  document.getElementById("score").textContent = `${answered} of ${CARDS.length} answered · ${right} predicted correctly`;
+}
+document.getElementById("reset").addEventListener("click", () => { state = {}; save(); render(); });
+render();
+
+const LAT = -23.863 * Math.PI / 180;
+const az = document.getElementById("az");
+function incl() {
+  const b = Number(az.value);
+  document.getElementById("azv").textContent = b;
+  const c = Math.cos(LAT) * Math.sin(b * Math.PI / 180);
+  const i = Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI;
+  const boost = 425 * Math.sin(b * Math.PI / 180);
+  document.getElementById("inc").textContent = `Inclination ≈ ${i.toFixed(1)}° · eastward rotation help ≈ ${Math.round(boost)} m/s`;
+  let note = "Prograde orbit.";
+  if (i > 90) note = "Retrograde: Earth's rotation now works against the launch.";
+  else if (Math.abs(i - 90) < 1) note = "Polar orbit: no help from Earth's rotation.";
+  else if (i < 25) note = "Lowest reachable inclination and the most help from rotation.";
+  document.getElementById("incnote").textContent = note + " Real-world formula; check the sim's node tolerances.";
+}
+az.addEventListener("input", incl);
+incl();
+</script>
+</body>
+</html>

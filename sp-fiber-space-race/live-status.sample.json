@@ -1,0 +1,596 @@
+{
+ "schema": 1,
+ "mode": "sample",
+ "updated_at": "2026-12-12T20:40:00Z",
+ "deadline_at": "2026-12-12T23:00:00Z",
+ "tick": 1356,
+ "company": {
+  "id": "co-example",
+  "name": "New Atlantis",
+  "home_spaceport": "Example Spaceport"
+ },
+ "controller": {
+  "state": "running",
+  "stream_epoch": 1,
+  "last_seq": 4410,
+  "gaps": 0
+ },
+ "finance": {
+  "cash_usd": 46193940,
+  "debt_usd": 0,
+  "credit_limit_usd": 20000000,
+  "cash_floor_usd": 15000000,
+  "net_value_usd": 62904000,
+  "history": [
+   {
+    "tick": 1200,
+    "cash_usd": 50000000,
+    "net_value_usd": 50000000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1204,
+    "cash_usd": 50000000,
+    "net_value_usd": 50000000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1208,
+    "cash_usd": 50000000,
+    "net_value_usd": 50000000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1212,
+    "cash_usd": 50000000,
+    "net_value_usd": 50000000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1216,
+    "cash_usd": 50000000,
+    "net_value_usd": 50000000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1220,
+    "cash_usd": 50000000,
+    "net_value_usd": 50000000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1224,
+    "cash_usd": 40500000,
+    "net_value_usd": 48800000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1228,
+    "cash_usd": 40500000,
+    "net_value_usd": 48800000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1232,
+    "cash_usd": 40500000,
+    "net_value_usd": 48800000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1236,
+    "cash_usd": 40500000,
+    "net_value_usd": 48800000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1240,
+    "cash_usd": 40500000,
+    "net_value_usd": 48800000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1244,
+    "cash_usd": 40500000,
+    "net_value_usd": 48800000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1248,
+    "cash_usd": 40500000,
+    "net_value_usd": 48800000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1252,
+    "cash_usd": 40500000,
+    "net_value_usd": 48800000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1256,
+    "cash_usd": 34500000,
+    "net_value_usd": 48300000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1260,
+    "cash_usd": 34500000,
+    "net_value_usd": 48300000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1264,
+    "cash_usd": 34500000,
+    "net_value_usd": 48300000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1268,
+    "cash_usd": 34500000,
+    "net_value_usd": 48300000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1272,
+    "cash_usd": 38500000,
+    "net_value_usd": 48276000,
+    "debt_usd": 4024000
+   },
+   {
+    "tick": 1276,
+    "cash_usd": 38500000,
+    "net_value_usd": 48252000,
+    "debt_usd": 4048000
+   },
+   {
+    "tick": 1280,
+    "cash_usd": 38500000,
+    "net_value_usd": 48228000,
+    "debt_usd": 4072000
+   },
+   {
+    "tick": 1284,
+    "cash_usd": 39195299,
+    "net_value_usd": 48984000,
+    "debt_usd": 4096000
+   },
+   {
+    "tick": 1288,
+    "cash_usd": 39814503,
+    "net_value_usd": 49740000,
+    "debt_usd": 4120000
+   },
+   {
+    "tick": 1292,
+    "cash_usd": 40358344,
+    "net_value_usd": 50496000,
+    "debt_usd": 4144000
+   },
+   {
+    "tick": 1296,
+    "cash_usd": 40896842,
+    "net_value_usd": 51252000,
+    "debt_usd": 4168000
+   },
+   {
+    "tick": 1300,
+    "cash_usd": 41504931,
+    "net_value_usd": 52008000,
+    "debt_usd": 4192000
+   },
+   {
+    "tick": 1304,
+    "cash_usd": 42193561,
+    "net_value_usd": 52764000,
+    "debt_usd": 4216000
+   },
+   {
+    "tick": 1308,
+    "cash_usd": 38799634,
+    "net_value_usd": 53544000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1312,
+    "cash_usd": 39444015,
+    "net_value_usd": 54324000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1316,
+    "cash_usd": 40004288,
+    "net_value_usd": 55104000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1320,
+    "cash_usd": 40535366,
+    "net_value_usd": 55884000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1324,
+    "cash_usd": 41119003,
+    "net_value_usd": 56664000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1328,
+    "cash_usd": 41788631,
+    "net_value_usd": 57444000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1332,
+    "cash_usd": 42498623,
+    "net_value_usd": 58224000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1336,
+    "cash_usd": 43166240,
+    "net_value_usd": 59004000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1340,
+    "cash_usd": 43747704,
+    "net_value_usd": 59784000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1344,
+    "cash_usd": 44278444,
+    "net_value_usd": 60564000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1348,
+    "cash_usd": 44840526,
+    "net_value_usd": 61344000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1352,
+    "cash_usd": 45487199,
+    "net_value_usd": 62124000,
+    "debt_usd": 0
+   },
+   {
+    "tick": 1356,
+    "cash_usd": 46193940,
+    "net_value_usd": 62904000,
+    "debt_usd": 0
+   }
+  ]
+ },
+ "vehicles": [
+  {
+   "id": "veh-1",
+   "name": "Bensalem I",
+   "kind": "Launch vehicle",
+   "status": "In orbit",
+   "location": "Low Earth orbit",
+   "detail": "Relay payload deployed and earning"
+  },
+  {
+   "id": "veh-2",
+   "name": "Salomon's House",
+   "kind": "Comms relay",
+   "status": "Operating",
+   "location": "Low Earth orbit",
+   "detail": "Leasing bandwidth to two companies"
+  },
+  {
+   "id": "veh-3",
+   "name": "Bensalem II",
+   "kind": "Launch vehicle",
+   "status": "Building",
+   "location": "Home spaceport",
+   "detail": "Ready in about 30 ticks",
+   "progress": 0.62
+  },
+  {
+   "id": "veh-4",
+   "name": "Lantern",
+   "kind": "Survey probe",
+   "status": "In transit",
+   "location": "Earth to Moon",
+   "detail": "Arrives tick 1410",
+   "progress": 0.35
+  }
+ ],
+ "decisions": [
+  {
+   "tick": 1224,
+   "title": "Buy one launch vehicle and a relay payload",
+   "reason": "A relay earns from other companies' traffic every tick, so it pays back without depending on a mineral find. Cash stays far above the floor after the purchase.",
+   "confidence": "high",
+   "action_ids": [
+    "act-001",
+    "act-002"
+   ]
+  },
+  {
+   "tick": 1272,
+   "title": "Take a small, short credit line",
+   "reason": "The second vehicle's deposit was due before relay income arrived. Borrowing 4M for about 36 ticks costs less than delaying the build, and repayment is scheduled as soon as cash clears the floor by 10M.",
+   "confidence": "medium",
+   "action_ids": [
+    "act-004"
+   ]
+  },
+  {
+   "tick": 1308,
+   "title": "Repay all debt early",
+   "reason": "Relay income is steady and interest compounds every tick. Debt is subtracted from net value, so clearing it lifts our rank immediately.",
+   "confidence": "high",
+   "action_ids": [
+    "act-006"
+   ]
+  },
+  {
+   "tick": 1340,
+   "title": "Offer survey data under licence instead of mining ourselves",
+   "reason": "Three companies asked about lunar deposits on the public channel. Selling what Lantern learns matches the New Atlantis idea that knowledge is the currency, and needs no further capital.",
+   "confidence": "medium",
+   "action_ids": [
+    "act-007"
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "act-001",
+   "tick_sent": 1224,
+   "type": "buy_vehicle",
+   "summary": "Order launch vehicle Bensalem I",
+   "cost_usd": 8000000,
+   "status": "confirmed",
+   "receipt": {
+    "tick": 1225,
+    "ok": true,
+    "summary": "Vehicle created"
+   }
+  },
+  {
+   "id": "act-002",
+   "tick_sent": 1224,
+   "type": "buy_module",
+   "summary": "Comms relay payload",
+   "cost_usd": 1500000,
+   "status": "confirmed",
+   "receipt": {
+    "tick": 1225,
+    "ok": true,
+    "summary": "Module created"
+   }
+  },
+  {
+   "id": "act-003",
+   "tick_sent": 1256,
+   "type": "buy_vehicle",
+   "summary": "Deposit on Bensalem II",
+   "cost_usd": 6000000,
+   "status": "confirmed",
+   "receipt": {
+    "tick": 1257,
+    "ok": true,
+    "summary": "Build started"
+   }
+  },
+  {
+   "id": "act-004",
+   "tick_sent": 1272,
+   "type": "draw_credit",
+   "summary": "Draw 4M venture credit",
+   "cost_usd": 80000,
+   "status": "confirmed",
+   "receipt": {
+    "tick": 1273,
+    "ok": true,
+    "summary": "Credit drawn"
+   }
+  },
+  {
+   "id": "act-005",
+   "tick_sent": 1290,
+   "type": "launch",
+   "summary": "Launch Lantern survey probe",
+   "cost_usd": 900000,
+   "status": "failed",
+   "receipt": {
+    "tick": 1291,
+    "ok": false,
+    "summary": "Rejected: launch window closed"
+   }
+  },
+  {
+   "id": "act-006",
+   "tick_sent": 1308,
+   "type": "repay_credit",
+   "summary": "Repay all venture credit",
+   "cost_usd": 4100000,
+   "status": "confirmed",
+   "receipt": {
+    "tick": 1309,
+    "ok": true,
+    "summary": "Debt cleared"
+   }
+  },
+  {
+   "id": "act-007",
+   "tick_sent": 1340,
+   "type": "post_offer",
+   "summary": "Offer lunar survey licence to three companies",
+   "cost_usd": 0,
+   "status": "confirmed",
+   "receipt": {
+    "tick": 1341,
+    "ok": true,
+    "summary": "Offer posted"
+   }
+  },
+  {
+   "id": "act-008",
+   "tick_sent": 1356,
+   "type": "sell_order",
+   "summary": "Sell 200 units of relay bandwidth",
+   "cost_usd": 0,
+   "status": "queued",
+   "receipt": null
+  }
+ ],
+ "events": [
+  {
+   "tick": 1356,
+   "kind": "order_fill",
+   "summary": "Bandwidth lease renewed by Example Orbital"
+  },
+  {
+   "tick": 1353,
+   "kind": "telemetry_pulse",
+   "summary": "Lantern is 35% of the way to the Moon"
+  },
+  {
+   "tick": 1347,
+   "kind": "dm_received",
+   "summary": "Example Mining asked for a quote on survey data"
+  },
+  {
+   "tick": 1341,
+   "kind": "action_receipt",
+   "summary": "Offer posted"
+  },
+  {
+   "tick": 1309,
+   "kind": "action_receipt",
+   "summary": "Debt cleared"
+  },
+  {
+   "tick": 1291,
+   "kind": "action_receipt",
+   "summary": "Launch rejected: window closed"
+  },
+  {
+   "tick": 1284,
+   "kind": "event",
+   "summary": "Solar storm warning for low Earth orbit"
+  }
+ ],
+ "leaderboard": [
+  {
+   "rank": 1,
+   "name": "Example Orbital",
+   "net_value_usd": 72304000
+  },
+  {
+   "rank": 2,
+   "name": "Example Mining",
+   "net_value_usd": 66004000
+  },
+  {
+   "rank": 3,
+   "name": "New Atlantis",
+   "net_value_usd": 62904000,
+   "is_us": true
+  },
+  {
+   "rank": 4,
+   "name": "Example Launch Co",
+   "net_value_usd": 57704000
+  },
+  {
+   "rank": 5,
+   "name": "Example Power",
+   "net_value_usd": 51104000
+  },
+  {
+   "rank": 6,
+   "name": "Example Tourism",
+   "net_value_usd": 41904000
+  }
+ ],
+ "market": [
+  {
+   "commodity": "Relay bandwidth",
+   "unit": "unit",
+   "price_usd": 4200,
+   "change_pct": 6.3,
+   "history": [
+    3950.0,
+    4050.96,
+    3975.06,
+    3944.73,
+    4079.53,
+    4126.19,
+    4030.45,
+    4059.53,
+    4198.86,
+    4184.95,
+    4100.28,
+    4187.08
+   ]
+  },
+  {
+   "commodity": "Propellant",
+   "unit": "tonne",
+   "price_usd": 118000,
+   "change_pct": -2.1,
+   "history": [
+    120500.0,
+    122659.87,
+    119424.06,
+    117578.65,
+    120770.63,
+    121274.13,
+    117433.03,
+    117399.97,
+    120730.22,
+    119385.74,
+    115882.58,
+    117610.41
+   ]
+  },
+  {
+   "commodity": "Water ice",
+   "unit": "tonne",
+   "price_usd": 64000,
+   "change_pct": 11.8,
+   "history": [
+    57200.0,
+    58948.06,
+    58134.86,
+    57981.67,
+    60219.67,
+    61181.47,
+    60080.94,
+    60788.05,
+    63091.68,
+    63176.27,
+    62236.16,
+    63779.15
+   ]
+  },
+  {
+   "commodity": "Platinum group",
+   "unit": "kg",
+   "price_usd": 31500,
+   "change_pct": -0.4,
+   "history": [
+    31600.0,
+    32215.24,
+    31415.52,
+    30980.41,
+    31866.32,
+    32047.19,
+    31088.73,
+    31128.9,
+    32051.06,
+    31747.32,
+    30877.49,
+    31379.43
+   ]
+  }
+ ]
+}

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Atlantis</title>
+<meta name="claude:search" content="Wrap-up site for New Atlantis, a space company run by Claude agents in a simulated orbital economy. It shows a failed repair in orbit and the shipyard mission that fixed it, a company value chart through a debris storm, a retro, how the controller works, the team and the day's timeline, evidence for judges and a presenter teleprompter. Dark space theme with Earth's horizon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070d;--bg2:#0a0e18;--card:#0f1422;--line:#1c2436;--ink:#f2f4f8;--mute:#8d97ab;--cyan:#6fd6ff;--red:#ff5d4f;--dawn:#fff1db;--hd:"Sora",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--hd);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,48px);max-width:18ch}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+code{font:13.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+button{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.band{padding:clamp(72px,10vw,140px) max(6vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.kicker{color:var(--mute);font-size:15px;margin-bottom:18px;display:block}
+.sub{color:var(--mute);font-size:18px;max-width:52ch;margin-top:18px}
+.alt{background:var(--bg2)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s}
+nav.solid{background:rgba(5,7,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:4px;padding:10px max(6vw,18px);max-width:none}
+nav .brand{font:600 17px var(--hd);margin-right:auto;text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:2px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;color:var(--mute);font-size:15px;padding:10px 12px;border-radius:8px}
+nav .links a:hover{color:var(--ink)}
+nav button{margin-left:8px;flex:none;background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+@media(max-width:820px){nav .links{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;padding:120px max(6vw,18px) 0;
+ background:
+  radial-gradient(1px 1px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 28% 62%,#fff7,transparent),radial-gradient(1.5px 1.5px at 44% 12%,#fffa,transparent),
+  radial-gradient(1px 1px at 63% 34%,#fff8,transparent),radial-gradient(1px 1px at 78% 16%,#fff9,transparent),radial-gradient(1.5px 1.5px at 88% 52%,#fff8,transparent),
+  radial-gradient(1px 1px at 8% 48%,#fff6,transparent),radial-gradient(1px 1px at 54% 48%,#fff5,transparent),radial-gradient(1px 1px at 93% 8%,#fff7,transparent),
+  radial-gradient(1px 1px at 36% 30%,#fff6,transparent),radial-gradient(1px 1px at 70% 6%,#fff6,transparent),radial-gradient(1px 1px at 20% 8%,#fff6,transparent),
+  var(--bg)}
+.earth{position:absolute;left:50%;bottom:0;width:max(1900px,170vw);aspect-ratio:1;transform:translate(-50%,92%);border-radius:50%;
+ background:radial-gradient(circle at 50% 2%,#4f8fe8 0,#1d4f9e 9%,#0b2552 22%,#050c1d 40%);
+ box-shadow:0 0 0 2px #bfe6ff55,0 -6px 30px 4px #6fd6ff55,0 -30px 120px 30px #2f7bff33}
+.earth::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 0%,#fff1db 0,#fff1db00 4%)}
+.hero h1{font-size:clamp(56px,10vw,128px);letter-spacing:-.04em;position:relative}
+.hero .sub{margin:22px auto 0;font-size:clamp(17px,1.8vw,21px);color:#c3cad8;position:relative}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:980px;width:100%;margin:clamp(56px,9vh,96px) auto 0;padding-bottom:0}
+.stats div{padding:0 12px;border-left:1px solid #ffffff1f}
+.stats div:first-child{border:0}
+.stats b{display:block;font:600 clamp(28px,3.6vw,44px)/1.1 var(--hd);letter-spacing:-.02em}
+.stats span{color:#b4bccb;font-size:14px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.stats div:nth-child(3){border:0}}
+.asof{position:relative;color:#aab3c4;font-size:13.5px;margin-top:22px;padding-bottom:clamp(110px,17vh,170px)}
+
+/* story */
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:64px;position:relative}
+.track::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--red) 30%,var(--red) 40%,var(--cyan) 62%)}
+.stop{position:relative;padding-top:38px}
+.stop::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--c,var(--cyan))}
+.stop small{color:var(--mute);font-size:14px}
+.stop h3{margin:6px 0 10px;font-size:22px;color:var(--c,var(--ink))}
+.stop p{color:var(--mute);font-size:15.5px}
+.receipt{margin-top:16px;font:12.5px/1.5 ui-monospace,Menlo,monospace;color:#c7cfdc;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.receipt::before{content:"receipt";display:block;color:var(--c,var(--cyan));font:600 11px Inter,sans-serif;margin-bottom:4px}
+@media(max-width:860px){.track{grid-template-columns:1fr;gap:34px;padding-left:34px}.track::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(var(--cyan),var(--red) 30%,var(--red) 42%,var(--cyan) 62%)}.stop{padding-top:0}.stop::before{left:-34px}}
+
+/* storm */
+.chartbox{margin-top:56px}
+#chart{width:100%;height:clamp(320px,44vw,500px);display:block;overflow:visible}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;border-top:1px solid var(--line);padding-top:32px}
+.trio b{display:block;font:600 clamp(26px,3vw,36px)/1.1 var(--hd);letter-spacing:-.02em;margin-bottom:6px}
+.trio span{color:var(--mute);font-size:15px}
+.trio .r b{color:var(--red)}.trio .c b{color:var(--cyan)}
+@media(max-width:700px){.trio{grid-template-columns:1fr}}
+
+/* retro */
+.retro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.col{border-radius:18px;padding:26px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c)}
+.col h3{color:var(--c);margin-bottom:14px}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:12px 0;border-top:1px solid var(--line)}
+.col li b{display:block;font-weight:600;font-size:16px}
+.col li span{color:var(--mute);font-size:14.5px}
+@media(max-width:860px){.retro{grid-template-columns:1fr}}
+
+/* how */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:64px;position:relative}
+.pipe::before{content:"";position:absolute;left:10%;right:10%;top:31px;height:2px;background:var(--line)}
+.node{text-align:center;position:relative;padding:0 8px}
+.dot{width:64px;height:64px;border-radius:18px;margin:0 auto 18px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.dot svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.node.on .dot{border-color:var(--cyan);box-shadow:0 0 0 6px #6fd6ff14}
+.node.on .dot svg{stroke:var(--cyan)}
+.node h3{font-size:18px;margin-bottom:6px}
+.node p{color:var(--mute);font-size:14.5px;max-width:22ch;margin:0 auto}
+.loop{margin:28px auto 0;max-width:80%;height:28px;border:2px solid var(--line);border-top:0;border-radius:0 0 20px 20px;position:relative}
+.loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--bg);padding:0 12px;color:var(--mute);font-size:13.5px;white-space:nowrap}
+@media(max-width:860px){.pipe{grid-template-columns:1fr;gap:30px}.pipe::before{left:31px;right:auto;top:20px;bottom:20px;width:2px;height:auto}.node{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 18px;text-align:left;padding:0}.dot{margin:0;grid-row:span 2}.node p{margin:0;max-width:none}.loop{display:none}}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:80px}
+.who>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.who h3{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.who h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.who ul{margin:0;padding:0;list-style:none;color:#c3cad8;font-size:15.5px}
+.who li{padding:9px 0;border-top:1px solid var(--line)}
+@media(max-width:860px){.who{grid-template-columns:1fr}}
+
+/* ops & setup */
+.ops-diagram{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;overflow:hidden}
+.ops-diagram svg{width:100%;height:auto;display:block}
+.ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.ops-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.ops-card .tag-k{display:inline-block;font:600 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--c,var(--cyan));margin-bottom:10px}
+.ops-card h3{font-size:20px;margin-bottom:10px}
+.ops-card p{color:var(--mute);font-size:15px;line-height:1.55}
+@media(max-width:780px){.ops-grid{grid-template-columns:1fr}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.person figure{margin:0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#18223a,#0b1020);position:relative;display:grid;place-items:center}
+.person figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.person figure b{font:600 64px var(--hd);color:#2a3654}
+.person h3{margin-top:18px;font-size:24px}
+.person p{color:var(--mute);font-size:15px;margin-top:4px}
+@media(max-width:760px){.team{grid-template-columns:1fr 1fr}.person:last-child{grid-column:span 2;max-width:50%}}
+@media(max-width:460px){.team{grid-template-columns:1fr}.person:last-child{grid-column:auto;max-width:none}}
+.day{margin-top:80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.day ol{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
+.day time{color:var(--mute);font-variant-numeric:tabular-nums}
+.day li.bad span{color:var(--red)}
+.day li.win span{color:var(--cyan)}
+@media(max-width:860px){.day{grid-template-columns:1fr;gap:24px}}
+
+/* evidence */
+.ev{margin-top:56px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:17px}
+.row p{color:var(--mute);font-size:14.5px;margin-top:2px}
+.row code{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;overflow-wrap:anywhere}
+.row code:hover{border-color:var(--mute)}
+.tag{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;color:var(--cyan)}
+.tag.no{color:var(--red)}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:8px}.tag{justify-self:start}}
+footer{padding:40px max(6vw,18px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* presenter */
+#pres{position:fixed;inset:0;z-index:20;background:#03050a;display:none;flex-direction:column;padding:clamp(18px,3vw,40px)}
+#pres.open{display:flex}
+.ptop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ptop .sp{flex:1}
+.ptop button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pbar{display:flex;gap:4px;margin:28px 0}
+.pbar i{flex:var(--w);height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.pbar u{display:block;height:100%;width:0;background:var(--cyan)}
+.pbar i.over u{background:var(--red)}
+.pmain{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1100px;width:100%;margin:0 auto}
+.pclock{font:600 clamp(20px,2vw,26px) var(--hd);color:var(--mute);font-variant-numeric:tabular-nums}
+.pclock.over{color:var(--red)}
+.psay{font:500 clamp(28px,4.2vw,54px)/1.22 var(--hd);letter-spacing:-.02em;margin:18px 0 34px}
+.pmeta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;color:var(--mute);font-size:16px}
+.pmeta b{color:#c3cad8;font-weight:500}
+.pcap{background:#fff;color:#000;padding:1px 8px;border-radius:4px;font-weight:600}
+.pnav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.pgo{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;min-width:120px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav{transition:none}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top">New Atlantis</a>
+  <div class="links"><a href="#story">Story</a><a href="#storm">Storm</a><a href="#retro">Retro</a><a href="#how">How it works</a><a href="#ops">Ops & Setup</a><a href="#team">Team</a><a href="#judges">Evidence</a></div>
+  <button id="openPres">Present</button>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="earth" aria-hidden="true"></div>
+  <span class="kicker" style="position:relative">Systems of Intelligence hackathon · December 12, 2026</span>
+  <h1>New Atlantis</h1>
+  <p class="sub">A space company run by Claude agents. It grew to $29.8M in orbit, survived one debris storm, and lost its whole fleet to a second.</p>
+  <div class="stats">
+    <div><b id="sPeak">$29.8M</b><span>peak value</span></div>
+    <div><b>3rd</b><span>best leaderboard rank</span></div>
+    <div><b id="sLaunch">42 / 42</b><span>launches to orbit</span></div>
+    <div><b id="sNev" style="color:var(--red)">$4.1M</b><span>final value, after the chain reaction</span></div>
+  </div>
+  <p class="asof" id="asof">From the controller's recorded receipts</p>
+</header>
+
+<section class="band" id="story"><div class="wrap">
+  <span class="kicker">The story</span>
+  <h2>Our first repair in orbit failed.</h2>
+  <p class="sub">So the agent designed a shipyard and flew it up.</p>
+  <div class="track">
+    <div class="stop"><small>Tick 2601</small><h3>First orbit</h3><p>A compute station, flown on our own ascent code.</p><div class="receipt">ORBIT ACHIEVED · 51.6°</div></div>
+    <div class="stop" style="--c:var(--red)"><small>Tick 2672</small><h3>Repair refused</h3><p>Debris wore it to 75%. No robot in orbit to fix it.</p><div class="receipt">requires co-located robotic capability</div></div>
+    <div class="stop"><small>Tick 2729</small><h3>Shipyard launched</h3><p>A heavy lifter carries a service yard, four power stations and parts.</p><div class="receipt">ORBIT ACHIEVED · 5 kits deployed</div></div>
+    <div class="stop"><small>Tick 2736</small><h3>Repaired</h3><p>The same order, sent again. It worked.</p><div class="receipt">restored to 99%</div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="storm"><div class="wrap">
+  <span class="kicker">The storms</span>
+  <h2>We survived the first debris storm. The second took everything.</h2>
+  <div class="chartbox"><svg id="chart" role="img" aria-label="Company value over the match, with the debris storm marked"></svg></div>
+  <div class="trio">
+    <div><b>$9.4M → $5.7M</b><span>first storm. Avionics flown up, fleet repaired</span></div>
+    <div class="c"><b id="tPeak">$29.8M</b><span>peak, at rank 3</span></div>
+    <div class="r"><b id="tNow">$29.8M → $4.1M</b><span>chain reaction. Every station in our one orbit destroyed</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="retro"><div class="wrap">
+  <span class="kicker">Retro</span>
+  <h2>What we'd keep, and what we'd change.</h2>
+  <div class="retro">
+    <div class="col" style="--c:var(--cyan)"><h3>Worked</h3><ul>
+      <li><b>One writer</b><span>No duplicate orders all day, even through a server rollback</span></li>
+      <li><b>Receipts, not replies</b><span>Every failure showed up and became a rule</span></li>
+      <li><b>A shipyard in orbit</b><span>It got us through the first storm</span></li>
+      <li><b>One-flight trials</b><span>A bad orbit cost one flight, not the fleet</span></li></ul></div>
+    <div class="col" style="--c:var(--red)"><h3>Hurt</h3><ul>
+      <li><b>One orbit for everything</b><span>A debris chain reaction destroyed the whole fleet in minutes</span></li>
+      <li><b>Sun-synchronous orbit</b><span>Four craft lost to debris. The test stand had passed it</span></li>
+      <li><b>Dish cap, found late</b><span>Compute above our ground dish's bandwidth was never paid</span></li>
+      <li><b>Metered telemetry</b><span>About $12.7k on full data pulls before we used the stream</span></li></ul></div>
+    <div class="col" style="--c:var(--dawn)"><h3>Next time</h3><ul>
+      <li><b>Spread the fleet</b><span>Several orbits, so one collision cannot take everything</span></li>
+      <li><b>Insure every build</b><span>Cover can only be bought when the craft is built</span></li>
+      <li><b>Downlink before compute</b><span>Ground stations on both sides of the Earth first</span></li>
+      <li><b>Bring other teams in</b><span>Half the field sat idle. Invite them to invest or ride with us</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="how"><div class="wrap">
+  <span class="kicker">How it works</span>
+  <h2>One writer. Every order has a reason and a receipt.</h2>
+  <div class="pipe">
+    <div class="node"><div class="dot"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></div><h3>Recorder</h3><p>Saves every event and resumes after a drop</p></div>
+    <div class="node on"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div><h3>Governor</h3><p>The only process allowed to send orders</p></div>
+    <div class="node"><div class="dot"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg></div><h3>Ledger</h3><p>Writes each order and its reason first</p></div>
+    <div class="node"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg></div><h3>Simulator</h3><p>Runs the order in the Space Race world</p></div>
+    <div class="node on"><div class="dot"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Receipt</h3><p>Only now is the order done</p></div>
+  </div>
+  <div class="loop"><span>Failed receipts become new rules</span></div>
+  <div class="who">
+    <div style="--c:var(--dawn)"><h3><i></i>People decided</h3><ul><li>One live controller</li><li>Budget and the credit line</li><li>Business goal</li><li>Every public message</li></ul></div>
+    <div style="--c:#5b8cff"><h3><i></i>Claude agents built</h3><ul><li>All of the code</li><li>The shipyard mission</li><li>Storm rules, written live</li><li>Physics review and tests</li></ul></div>
+    <div style="--c:var(--cyan)"><h3><i></i>Runs on its own</h3><ul><li>Flights and cargo</li><li>Repairs and salvage</li><li>Recovery from server rollbacks</li><li>A keeper program on every craft</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="ops"><div class="wrap">
+  <span class="kicker">Ops & teamwork</span>
+  <h2>Human philosophy in. Autonomous fleet out.</h2>
+  <p class="sub">How three teammates, one Mac mini, a GitHub org, and Azure dashboards steered a swarm of agents.</p>
+  <div class="ops-diagram">
+    <svg viewBox="0 0 960 290" role="img" aria-label="Architecture diagram connecting the 41-minute team audio brainstorm to Claude Fable agents, the single-writer Mac mini host, Space Race orbit, the New-Atlantis-Space GitHub organization, and signed-in Azure Static Web Apps dashboards">
+      <defs>
+        <marker id="opsArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#6fd6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="opsArrWarm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#fff1db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <!-- Column 1: Team Audio & Agents -->
+      <rect x="16" y="20" width="256" height="106" rx="14" fill="#0a0e18" stroke="#fff1db" stroke-opacity=".55" stroke-width="1.5"/>
+      <text x="34" y="47" fill="#fff1db" font-family="Sora,system-ui,sans-serif" font-size="14" font-weight="600">Team Brainstorm (41m Audio)</text>
+      <text x="34" y="70" fill="#c3cad8" font-family="Inter,system-ui,sans-serif" font-size="12.5">Abundance at cost · New Atlantis</text>
+      <text x="34" y="92" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="12">Transcribed locally -> strategy brief</text>
+      <text x="34" y="111" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="11.5">(transcripts kept off Git & public cloud)</text>
+
+      <line x1="144" y1="126" x2="144" y2="160" stroke="#fff1db" stroke-opacity=".7" stroke-width="1.8" marker-end="url(#opsArrWarm)"/>
+
+      <rect x="16" y="164" width="256" height="106" rx="14" fill="#0a0e18" stroke="#5b8cff" stroke-opacity=".7" stroke-width="1.5"/>
+      <text x="34" y="191" fill="#f2f4f8" font-family="Sora,system-ui,sans-serif" font-size="14" font-weight="600">Claude Fable & Codex Agents</text>
+      <text x="34" y="214" fill="#c3cad8" font-family="Inter,system-ui,sans-serif" font-size="12.5">Operator · Physics Twin · Strategy</text>
+      <text x="34" y="236" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="12">Turned team philosophy into code,</text>
+      <text x="34" y="255" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="12">cost+10% pricing & storm rules</text>
+
+      <!-- Arrow Col 1 -> Col 2 -->
+      <line x1="272" y1="210" x2="328" y2="148" stroke="#6fd6ff" stroke-opacity=".85" stroke-width="2" marker-end="url(#opsArr)"/>
+      <rect x="272" y="166" width="60" height="18" rx="4" fill="#0f1422"/>
+      <text x="302" y="179" text-anchor="middle" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="11">PRs & code</text>
+
+      <!-- Column 2: Mac mini Single Writer & Space Race Orbit -->
+      <rect x="336" y="20" width="292" height="156" rx="14" fill="#0a0e18" stroke="#6fd6ff" stroke-width="2"/>
+      <text x="354" y="48" fill="#6fd6ff" font-family="Sora,system-ui,sans-serif" font-size="15" font-weight="600">Mac mini · Single-Writer Host</text>
+      <text x="354" y="72" fill="#f2f4f8" font-family="Inter,system-ui,sans-serif" font-size="12.5">recorder.py (SQLite) + governor (1 writer)</text>
+      <text x="354" y="94" fill="#c3cad8" font-family="Inter,system-ui,sans-serif" font-size="12">Idempotent Action Ledger · zero duplicates</text>
+      <text x="354" y="116" fill="#c3cad8" font-family="Inter,system-ui,sans-serif" font-size="12">Space Race MCP Recon · partner_desk</text>
+      <text x="354" y="138" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="11.5">Local RK4 physics twin · always-on SSH</text>
+      <text x="354" y="159" fill="#6fd6ff" font-family="ui-monospace,Menlo,monospace" font-size="11">All match credentials stay local</text>
+
+      <line x1="482" y1="176" x2="482" y2="206" stroke="#6fd6ff" stroke-width="2" marker-end="url(#opsArr)"/>
+
+      <rect x="336" y="210" width="292" height="60" rx="14" fill="#0a0e18" stroke="#1c2436" stroke-width="1.5"/>
+      <text x="354" y="236" fill="#f2f4f8" font-family="Sora,system-ui,sans-serif" font-size="14" font-weight="600">Space Race Orbit · leo_return</text>
+      <text x="354" y="256" fill="#c3cad8" font-family="Inter,system-ui,sans-serif" font-size="12">Live craft, shipyard, receipts & leaderboard</text>
+
+      <!-- Arrows Col 2 -> Col 3 -->
+      <line x1="628" y1="74" x2="684" y2="74" stroke="#6fd6ff" stroke-opacity=".85" stroke-width="2" marker-end="url(#opsArr)"/>
+      <text x="656" y="64" text-anchor="middle" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="10.5">git & PRs</text>
+      <line x1="628" y1="146" x2="684" y2="196" stroke="#6fd6ff" stroke-opacity=".85" stroke-width="2" marker-end="url(#opsArr)"/>
+      <text x="652" y="189" text-anchor="middle" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="10.5">10s relay</text>
+
+      <!-- Column 3: GitHub Org + Azure Dashboards -->
+      <rect x="688" y="20" width="256" height="106" rx="14" fill="#0a0e18" stroke="#1c2436" stroke-width="1.5"/>
+      <text x="704" y="47" fill="#f2f4f8" font-family="Sora,system-ui,sans-serif" font-size="14" font-weight="600">New-Atlantis-Space Org</text>
+      <text x="704" y="70" fill="#c3cad8" font-family="Inter,system-ui,sans-serif" font-size="12">GitHub Project Board · Issues · PRs</text>
+      <text x="704" y="92" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="11.5">3 teammate Admins · shared AGENTS.md</text>
+      <text x="704" y="111" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="11.5">& durable team-log handoffs</text>
+
+      <rect x="688" y="144" width="256" height="126" rx="14" fill="#0a0e18" stroke="#6fd6ff" stroke-opacity=".55" stroke-width="1.5"/>
+      <text x="706" y="171" fill="#6fd6ff" font-family="Sora,system-ui,sans-serif" font-size="14" font-weight="600">Azure Static Web Apps</text>
+      <text x="706" y="193" fill="#c3cad8" font-family="Inter,system-ui,sans-serif" font-size="12.5">GitHub sign-in · invited planner role</text>
+      <text x="706" y="215" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="12">1. Mission Planner (dashboard.html)</text>
+      <text x="706" y="235" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="12">2. Live Telemetry (live.html, 10s feed)</text>
+      <text x="706" y="255" fill="#8d97ab" font-family="Inter,system-ui,sans-serif" font-size="11.5">Read-only cloud viewer · zero keys</text>
+    </svg>
+  </div>
+  <div class="ops-grid">
+    <div class="ops-card" style="--c:var(--dawn)">
+      <span class="tag-k">Philosophy -> execution</span>
+      <h3>Voice-to-agent steering</h3>
+      <p>We recorded our 41-minute strategy discussion (<em>New Atlantis</em>, "abundance at cost"), transcribed it locally, and fed the brief straight to Claude Fable agents—turning team values into live cost+10% pricing, open-books offers, and fleet rules.</p>
+    </div>
+    <div class="ops-card" style="--c:var(--cyan)">
+      <span class="tag-k">Single-writer host</span>
+      <h3>One Mac mini, many agent roles</h3>
+      <p>One always-on Mac mini runs the sole live controller, SQLite recorder, local RK4 physics twin, and Space Race MCP recon loop. Teammates and remote sessions propose payloads over Issues and branches while duplicate orders stay impossible.</p>
+    </div>
+    <div class="ops-card" style="--c:var(--cyan)">
+      <span class="tag-k">Azure visibility</span>
+      <h3>Two signed-in Azure dashboards</h3>
+      <p>Azure Static Web Apps behind GitHub authentication (<code>planner</code> role) hosts our team mission planner and a 10-second live telemetry &amp; decisions viewer fed from loopback—with zero match credentials stored in the cloud.</p>
+    </div>
+    <div class="ops-card" style="--c:#5b8cff">
+      <span class="tag-k">Team coordination</span>
+      <h3>Shared GitHub organization</h3>
+      <p>Moved <code>SpaceSim</code> into <code>New-Atlantis-Space</code> with shared Admin access, Project Board tracking, and structured handoffs in <code>docs/team-log.md</code> so three humans and parallel agents build in lockstep.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="team"><div class="wrap">
+  <span class="kicker">The team</span>
+  <h2>Three people, a Mac mini and a lot of agents.</h2>
+  <p class="sub">Named after Francis Bacon's New Atlantis, where knowledge is the currency. Our stations are Bensalem, Salomon and Joabin.</p>
+  <div class="team" id="people"></div>
+  <div class="day">
+    <h3>The day</h3>
+    <ol id="day"></ol>
+  </div>
+</div></section>
+
+<section class="band" id="judges"><div class="wrap">
+  <span class="kicker">Evidence</span>
+  <h2>Everything judges asked to see.</h2>
+  <p class="sub">Click a command to copy it. Replay and report only read local files.</p>
+  <div class="ev" id="ev"></div>
+</div></section>
+
+<footer><div class="wrap"><span>New Atlantis · Fadi, Ben, Domi</span><span>Figures from the controller's recorded receipts</span></div></footer>
+
+<div id="pres" role="dialog" aria-modal="true" aria-label="Presenter">
+  <div class="ptop">
+    <button id="mVideo" aria-pressed="true">60 s video</button>
+    <button id="mWalk" aria-pressed="false">90 s walkthrough</button>
+    <span class="sp"></span>
+    <button id="closePres">Close</button>
+  </div>
+  <div class="pbar" id="pbar"></div>
+  <div class="pmain">
+    <div class="pclock" id="pclock">0:00 / 0:55</div>
+    <div class="psay" id="psay"></div>
+    <div class="pmeta"><b>Screen</b><span id="pscr"></span><b>Caption</b><span><span class="pcap" id="pcap"></span></span></div>
+  </div>
+  <div class="pnav">
+    <button id="pPrev">Previous</button>
+    <button class="pgo" id="pGo">Start</button>
+    <button id="pNext">Next</button>
+    <button id="pReset">Reset</button>
+  </div>
+</div>
+
+<script id="snap" type="application/json">{"at":"2:33 PM","tick":5069,"match_ticks":10080,"nev":4.14,"start_nev":4.15,"rank":44,"companies":109,"craft":2,"health":100,"launches":42,"scrubs":3,"repairs":1528,"mcp_calls":292,"mcp_errors":0,"mcp_p50":310,"deployed":218,"peak":29.8,"history":[[2501,4.146],[2506,4.146],[2510,4.146],[2514,4.146],[2518,4.146],[2522,4.146],[2527,4.146],[2531,4.146],[2535,4.146],[2539,4.146],[2543,4.146],[2547,4.146],[2552,4.146],[2556,4.146],[2560,4.146],[2564,4.146],[2568,4.146],[2573,4.146],[2577,4.146],[2581,4.146],[2585,4.146],[2589,4.144],[2593,4.079],[2598,3.986],[2602,3.986],[2606,3.981],[2610,3.999],[2614,3.988],[2619,3.975],[2623,3.966],[2627,3.958],[2631,3.951],[2635,3.944],[2640,3.937],[2644,3.932],[2648,3.927],[2652,3.924],[2656,3.92],[2660,3.918],[2665,3.915],[2669,3.916],[2673,3.916],[2677,3.917],[2681,3.918],[2686,3.92],[2690,3.923],[2657,3.919],[2661,3.916],[2665,3.913],[2669,3.91],[2673,3.908],[2678,3.794],[2682,3.793],[2686,3.792],[2690,3.8],[2694,3.804],[2698,3.808],[2703,3.813],[2707,3.818],[2711,3.822],[2715,3.823],[2719,3.825],[2724,3.525],[2728,3.401],[2732,3.399],[2736,3.513],[2740,3.519],[2744,3.525],[2749,3.535],[2753,3.553],[2757,3.57],[2761,3.587],[2765,3.603],[2770,3.367],[2774,3.131],[2778,3.232],[2782,3.269],[2786,3.306],[2791,3.352],[2795,3.388],[2799,3.424],[2803,3.46],[2807,3.495],[2811,3.528],[2816,3.571],[2820,3.604],[2824,3.637],[2828,3.671],[2832,3.705],[2837,3.747],[2841,3.781],[2845,3.815],[2849,3.849],[2853,3.606],[2857,3.64],[2862,3.43],[2866,3.537],[2870,3.587],[2874,3.638],[2878,3.688],[2883,3.752],[2887,3.802],[2891,3.852],[2895,3.902],[2899,3.952],[2904,4.014],[2908,4.064],[2912,4.114],[2916,4.164],[2920,4.214],[2924,4.263],[2929,4.325],[2933,4.374],[2937,4.424],[2941,4.474],[2945,4.523],[2950,4.585],[2954,4.635],[2958,4.684],[2962,4.734],[2966,4.784],[2971,4.847],[2975,4.897],[2979,4.946],[2983,4.996],[2987,5.045],[2991,5.093],[2996,5.154],[3000,5.203],[3004,5.252],[3008,5.301],[3012,5.349],[3017,5.41],[3021,5.458],[3025,5.507],[3029,5.555],[3033,5.604],[3038,5.665],[3042,5.71],[3046,5.755],[3050,5.802],[3054,5.851],[3058,5.9],[3063,5.963],[3067,6.013],[3071,6.063],[3075,6.113],[3079,6.085],[3084,5.769],[3088,5.877],[3092,5.939],[3096,5.735],[3100,5.545],[3105,5.708],[3109,5.786],[3113,5.864],[3117,5.942],[3121,6.018],[3125,6.096],[3130,6.192],[3134,6.269],[3138,6.346],[3142,6.423],[3146,6.5],[3151,6.595],[3155,6.671],[3159,6.747],[3163,6.823],[3167,6.821],[3172,6.533],[3176,6.609],[3180,6.684],[3184,6.76],[3188,6.835],[3193,6.959],[3197,6.99],[3201,7.022],[3205,7.052],[3209,7.081],[3213,7.102],[3218,7.124],[3222,7.135],[3226,7.144],[3230,7.029],[3234,7.013],[3239,6.45],[3243,6.548],[3247,6.597],[3251,6.652],[3255,6.71],[3260,6.788],[3264,6.855],[3268,6.925],[3272,6.998],[3276,7.073],[3280,7.149],[3285,7.25],[3289,7.331],[3293,7.414],[3297,7.498],[3301,7.582],[3306,7.228],[3310,7.085],[3314,7.181],[3318,7.269],[3322,7.313],[3327,7.375],[3331,7.43],[3335,7.489],[3339,7.554],[3343,7.622],[3347,7.695],[3352,8.009],[3356,8.092],[3360,8.177],[3364,8.265],[3368,8.356],[3373,8.471],[3377,8.56],[3381,8.649],[3385,8.66],[3389,8.252],[3394,8.367],[3398,8.552],[3402,8.666],[3406,8.781],[3410,8.895],[3415,9.037],[3419,9.152],[3423,9.266],[3427,9.38],[3431,9.422],[3435,9.443],[3440,9.428],[3444,9.011],[3448,8.758],[3452,8.806],[3456,8.806],[3461,8.173],[3465,8.261],[3469,8.28],[3473,8.31],[3477,8.271],[3482,7.767],[3486,7.742],[3490,7.569],[3494,7.422],[3498,7.299],[3502,7.199],[3507,7.06],[3511,7.004],[3515,6.964],[3519,6.937],[3523,6.923],[3528,6.843],[3532,6.347],[3536,6.368],[3540,6.397],[3544,6.434],[3549,6.488],[3553,6.536],[3557,7.678],[3561,7.699],[3565,7.672],[3569,7.659],[3574,7.411],[3578,7.218],[3582,7.052],[3586,7.192],[3590,7.07],[3595,6.837],[3599,6.679],[3603,6.543],[3607,6.428],[3611,6.323],[3616,6.223],[3620,6.158],[3624,6.107],[3628,6.069],[3632,6.041],[3637,6.02],[3641,5.991],[3645,5.966],[3649,5.95],[3653,5.943],[3657,5.944],[3662,5.955],[3666,5.971],[3670,5.993],[3674,6.02],[3678,6.0],[3683,5.966],[3687,5.95],[3691,5.923],[3695,5.904],[3699,5.893],[3704,5.891],[3708,5.897],[3712,5.738],[3716,6.868],[3720,8.1],[3725,8.241],[3729,8.339],[3733,8.44],[3737,8.543],[3741,8.644],[3745,8.744],[3750,8.869],[3754,8.968],[3758,9.067],[3762,9.166],[3766,9.264],[3771,9.385],[3775,9.483],[3779,9.126],[3783,8.956],[3787,10.032],[3792,10.594],[3796,10.152],[3800,10.2],[3804,10.259],[3808,10.175],[3813,9.586],[3817,9.92],[3821,9.875],[3825,10.005],[3829,9.976],[3833,9.964],[3838,10.033],[3842,10.055],[3846,10.696],[3850,10.743],[3854,10.799],[3859,11.028],[3863,11.027],[3867,10.502],[3871,10.836],[3875,10.929],[3880,11.051],[3884,11.154],[3888,11.233],[3892,11.233],[3896,11.247],[3901,11.284],[3905,11.265],[3909,11.243],[3913,11.288],[3917,10.716],[3921,11.128],[3926,11.175],[3930,11.517],[3934,11.579],[3938,11.65],[3942,11.73],[3947,11.839],[3951,11.932],[3955,12.03],[3959,12.134],[3963,12.242],[3968,12.305],[3972,11.829],[3976,12.23],[3980,12.348],[3984,12.466],[3988,12.584],[3993,12.73],[3997,12.846],[4001,12.917],[4005,12.869],[4009,12.84],[4014,12.83],[4018,12.844],[4022,12.789],[4026,12.216],[4030,12.648],[4035,12.718],[4039,12.813],[4043,12.889],[4047,12.972],[4051,13.065],[4056,13.201],[4060,13.159],[4064,13.285],[4068,13.414],[4072,13.54],[4077,13.618],[4081,13.187],[4085,13.365],[4089,13.486],[4093,14.294],[4098,14.441],[4102,14.557],[4106,14.674],[4110,14.79],[4114,14.906],[4119,15.051],[4123,15.167],[4127,15.204],[4131,14.789],[4135,14.953],[4139,15.071],[4144,15.219],[4148,15.337],[4152,15.455],[4156,15.574],[4160,15.693],[4165,15.843],[4169,15.961],[4173,16.079],[4177,16.195],[4181,16.311],[4186,16.45],[4190,16.6],[4194,16.732],[4198,16.846],[4202,16.986],[4207,17.174],[4211,17.323],[4215,17.461],[4219,17.572],[4223,17.682],[4228,17.864],[4232,18.008],[4236,18.153],[4240,18.28],[4244,18.386],[4249,18.554],[4253,18.697],[4257,18.84],[4261,18.974],[4265,19.081],[4269,19.215],[4274,19.393],[4278,19.533],[4282,19.595],[4286,19.201],[4290,19.388],[4295,19.559],[4299,19.577],[4303,19.188],[4307,19.409],[4311,19.518],[4316,19.297],[4320,19.223],[4324,19.44],[4328,19.599],[4332,19.71],[4337,19.884],[4341,20.042],[4345,20.121],[4349,19.696],[4353,19.885],[4358,20.02],[4362,19.482],[4366,19.013],[4370,18.605],[4374,18.252],[4379,17.832],[4383,17.575],[4387,17.262],[4391,18.743],[4395,18.457],[4400,17.632],[4404,17.529],[4408,17.426],[4412,18.501],[4416,18.443],[4420,18.34],[4425,19.395],[4429,19.382],[4433,19.651],[4437,19.694],[4441,19.362],[4446,19.177],[4450,19.305],[4454,20.23],[4458,20.242],[4462,20.378],[4467,20.032],[4471,19.937],[4475,19.899],[4479,19.899],[4476,19.898],[4481,19.908],[4485,19.939],[4489,19.936],[4493,19.95],[4497,20.759],[4501,20.869],[4506,21.564],[4510,21.625],[4514,21.263],[4518,21.486],[4522,21.654],[4527,21.941],[4531,21.875],[4535,21.839],[4539,21.829],[4543,21.842],[4548,21.889],[4552,21.576],[4556,21.362],[4560,21.543],[4564,21.651],[4569,22.663],[4573,23.254],[4577,23.417],[4581,23.135],[4585,23.154],[4590,23.462],[4594,23.714],[4598,23.917],[4602,24.126],[4606,24.352],[4611,24.256],[4615,24.242],[4619,24.536],[4623,24.766],[4627,25.031],[4632,25.318],[4636,25.437],[4640,25.063],[4644,25.294],[4648,25.348],[4653,25.459],[4657,25.61],[4661,25.758],[4665,25.918],[4669,26.011],[4674,25.703],[4678,25.918],[4682,25.898],[4686,25.23],[4690,25.274],[4695,25.357],[4699,25.442],[4703,25.087],[4707,25.041],[4711,25.12],[4716,25.312],[4720,26.321],[4724,26.461],[4728,26.613],[4732,27.158],[4737,26.855],[4741,27.126],[4745,27.337],[4742,27.375],[4746,27.504],[4750,27.71],[4754,27.916],[4759,27.891],[4763,27.849],[4767,27.827],[4771,27.802],[4775,27.804],[4780,27.931],[4784,27.991],[4788,28.065],[4792,28.965],[4796,28.57],[4801,28.789],[4805,28.866],[4809,29.795],[4813,29.362],[4817,29.329],[4822,29.169],[4826,29.309],[4830,29.043],[4834,29.077],[4838,29.08],[4843,29.242],[4847,27.962],[4851,26.963],[4855,26.314],[4859,25.49],[4864,26.935],[4868,26.349],[4872,26.875],[4876,26.295],[4880,25.857],[4885,24.845],[4889,24.463],[4893,24.0],[4897,24.701],[4901,23.718],[4906,23.215],[4910,21.688],[4914,21.977],[4918,21.305],[4922,20.714],[4927,21.446],[4931,20.985],[4935,20.585],[4939,20.407],[4943,19.82],[4948,18.769],[4952,19.635],[4956,19.456],[4960,18.895],[4964,18.193],[4969,17.061],[4973,15.989],[4977,15.303],[4981,14.781],[4985,14.221],[4990,13.527],[4994,13.037],[4998,12.603],[5002,12.212],[5006,10.9],[5011,8.909],[5015,7.411],[5019,5.918],[5023,4.296],[5027,4.15],[5032,4.116],[5036,4.138],[5040,4.138],[5044,4.138],[5048,4.138],[5053,4.138],[5057,4.138],[5061,4.138],[5065,4.138],[5069,4.138]]}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S={};try{S=JSON.parse($("snap").textContent)}catch(e){}
+const nev=S.nev??19.2,rank=S.rank??4,cos=S.companies??93;
+const M=v=>"$"+(+v).toFixed(1)+"M";
+
+$("sNev").textContent=M(nev);if(S.peak){$("sPeak").textContent=M(S.peak);$("tPeak").textContent=M(S.peak);$("tNow").textContent=M(S.peak)+" → "+M(nev)}
+if(S.launches)$("sLaunch").textContent=S.launches+" / "+S.launches;
+if(S.tick)$("asof").textContent=`Tick ${S.tick.toLocaleString()} · ${S.at} Pacific · ${S.deployed??""} craft deployed over the day · ${S.repairs} repairs in orbit`;
+
+addEventListener("scroll",()=>$("nav").classList.toggle("solid",scrollY>40),{passive:true});
+
+/* value chart */
+const H=(S.history&&S.history.length>4)?S.history:[[2500,4.15],[2673,3.92],[2761,3.59],[2887,3.8],[3012,5.35],[3138,6.35],[3264,6.85],[3435,9.44],[3515,6.96],[3641,5.99],[3712,5.74],[3766,9.26],[3892,11.23],[4018,12.84],[4286,19.2]];
+const MK=[[2601,"First orbit"],[2736,"Shipyard repair"],[3712,"Storm low"],[4809,"Peak"]];
+const BANDS=[[3435,3712,"first storm"],[4843,5040,"chain reaction"]];
+const svg=$("chart");
+function draw(){
+  const W=svg.clientWidth,Ht=svg.clientHeight;if(!W)return;
+  const pl=W<520?40:56,pr=12,pt=48,pb=34,t0=H[0][0],t1=H[H.length-1][0];
+  const vmax=Math.ceil(Math.max(...H.map(p=>p[1]))/5)*5;
+  const x=t=>pl+(t-t0)/(t1-t0)*(W-pl-pr),y=v=>pt+(1-v/vmax)*(Ht-pt-pb);
+  let o=`<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd6ff" stop-opacity=".28"/><stop offset="1" stop-color="#6fd6ff" stop-opacity="0"/></linearGradient></defs>`;
+  for(let v=0;v<=vmax;v+=5)o+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#1c2436"/><text x="${pl-10}" y="${y(v)+4}" text-anchor="end" fill="#8d97ab" font-size="12">$${v}M</text>`;
+  BANDS.filter(b=>b[0]<t1).forEach(b=>{const a=x(b[0]),e=x(Math.min(b[1],t1));o+=`<rect x="${a}" y="${pt}" width="${e-a}" height="${Ht-pt-pb}" fill="#ff5d4f" opacity=".1" rx="4"/><text x="${(a+e)/2}" y="${Ht-pb-12}" text-anchor="${b[0]>4000?"end":"middle"}" fill="#ff5d4f" font-size="12.5">${b[2]}</text>`});
+  const pts=H.map(p=>[x(p[0]),y(p[1])]);
+  const d=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join("");
+  o+=`<path d="${d}L${x(t1)} ${y(0)}L${x(t0)} ${y(0)}Z" fill="url(#fill)"/><path d="${d}" fill="none" stroke="#6fd6ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const near=t=>H.reduce((a,p)=>Math.abs(p[0]-t)<Math.abs(a[0]-t)?p:a);
+  const marks=W<520?MK.filter((m,i)=>i!=1):MK;
+  marks.forEach((m,i)=>{const p=near(m[0]),X=x(m[0]),Y=y(p[1]),red=m[1]=="Storm low",ly=14+(i%2)*18;
+    const anc=X<pl+60?"start":X>W-80?"end":"middle";
+    o+=`<line x1="${X}" x2="${X}" y1="${ly+6}" y2="${Y-6}" stroke="#8d97ab" stroke-opacity=".35"/><circle cx="${X}" cy="${Y}" r="4.5" fill="${red?"#ff5d4f":"#f2f4f8"}" stroke="#0a0e18" stroke-width="2"/><text x="${X}" y="${ly}" text-anchor="${anc}" fill="${red?"#ff8f84":"#c3cad8"}" font-size="12.5">${esc(m[1])}</text>`});
+  const L=pts[pts.length-1];
+  o+=`<circle cx="${L[0]}" cy="${L[1]}" r="5" fill="#ff5d4f"/>`;
+  o+=`<text x="${pl}" y="${Ht-8}" fill="#8d97ab" font-size="12">First launch</text><text x="${W-pr}" y="${Ht-8}" text-anchor="end" fill="#8d97ab" font-size="12">Now</text>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${Ht}`);svg.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* team: photos go in team/fadi.jpg, team/ben.jpg, team/domi.jpg */
+const P=[["Fadi","fadi","Operator","Ground station, controller, dashboards and Azure"],["Ben","ben","Strategy and demo","Business goal, agent loops and the story"],["Domi","domi","Ground segment and physics","Recorder and tests, physics review, deal desk"]];
+$("people").innerHTML=P.map(p=>`<div class="person"><figure><b>${p[0][0]}</b><img src="team/${p[1]}.jpg" alt="${esc(p[0])}" onerror="this.remove()"></figure><h3>${esc(p[0])}</h3><p>${esc(p[2])} · ${esc(p[3])}</p></div>`).join("");
+
+const D=[["2:30 AM","Mac mini host & Azure Static Web Apps mission planner go live"],["11:00 AM","41-min audio brainstorm transcribed to steer Claude Fable agents"],["11:40 AM","Repository moves to New-Atlantis-Space GitHub organization"],["12:27 PM","Physics twin: 150 of 150 test ascents pass"],["Tick 2601","First orbit","win"],["Tick 2672","Repair refused, no robot in orbit","bad"],["Tick 2687","Server rolls back. Lost orders replayed, no duplicates"],["Tick 2736","Shipyard repair to 99%","win"],["1:13 PM","Sun-synchronous trial loses four craft","bad"],["1:24 PM","Credit line drawn, approved by the operator"],["1:30 PM","Rival collision fills our orbit with debris","bad"],["1:45 PM","Avionics flown up, fleet repaired","win"],["2:00 PM","Dish cap found: compute above our downlink went unpaid","bad"],["2:07 PM","Second ground station, on the far side of the Earth"],["2:20 PM","Most hardware in orbit of any company","win"],["2:22 PM",`Peak value, ${M(S.peak??29.8)}`,"win"],["2:25 PM","Debris chain reaction begins in our one orbit","bad"],["2:31 PM",`Whole fleet lost. Final value ${M(nev)}, no debt`,"bad"]];
+$("day").innerHTML=D.map(d=>`<li class="${d[2]||""}"><time>${esc(d[0])}</time><span>${esc(d[1])}</span></li>`).join("");
+
+const E=[["Running swarm","Recorder, status, governor and recon","pgrep -fl 'groundseg|recorder'","Live"],["Decision replay","Each order, its reason and its receipt","python -m groundseg.replay 2672 2736 --brief --slow","Read-only"],["Tests","Reconnects, gaps, rollbacks, writer lock","python -m pytest -q tests","Passing"],["Onboard code","Ascent guidance and the station keeper","flight/station_fdir_v6.py","Flown"],["MCP log",S.mcp_calls?`${S.mcp_calls} calls, ${S.mcp_errors} errors, ${S.mcp_p50} ms median`:"Every call with latency and errors","python -m groundseg.durable report","Logged"],["Live dashboard","Value, fleet and decisions","python3 serve_live.py","Local"],["Team ops & live view","GitHub org + signed-in Azure Static Web Apps planner and 10s live relay","deploy/publish_snapshot.py","Live"],["Durable Swarm","No key arrived in time. We don't claim it","docs/durable-usage.md","Not used"]];
+$("ev").innerHTML=E.map(e=>`<div class="row"><div><h3>${esc(e[0])}</h3><p>${esc(e[1])}</p></div><code tabindex="0" data-c="${esc(e[2])}">${esc(e[2])}</code><span class="tag ${e[3]=="Not used"?"no":""}">${esc(e[3])}</span></div>`).join("");
+const copy=async el=>{const t=el.dataset.c;try{await navigator.clipboard.writeText(t);el.textContent="Copied"}catch(x){}setTimeout(()=>el.textContent=t,1200)};
+$("ev").addEventListener("click",e=>{const c=e.target.closest("code");if(c)copy(c)});
+$("ev").addEventListener("keydown",e=>{const c=e.target.closest("code");if(c&&(e.key=="Enter"||e.key==" ")){e.preventDefault();copy(c)}});
+
+/* presenter */
+const now=`${M(nev)}, rank ${rank} of ${cos}`;
+const SC={video:[
+ [5,"Our first repair in orbit failed. No robot up there could fix it.","Replay: the red FAIL line at tick 2672","Tick 2672 · Repair failed"],
+ [6,"We're New Atlantis — three teammates, one Mac mini, and Claude Fable agents running an autonomous space company.","This site, top","New Atlantis"],
+ [9,"The agent read that failed receipt, designed a shipyard mission, launched it, and retried the repair — ninety-nine percent restored.","Replay 2672 to 2736","Repaired to 99%"],
+ [11,"Then a rival's collision filled our orbit with debris, wiping thirty-nine percent of our value. We diagnosed missing avionics from the receipts, flew them up, and recovered.","Storm chart","Debris storm recovery"],
+ [10,"Behind the scenes, we recorded a forty-one-minute team philosophy brainstorm and fed the transcript straight into our agents — turning human strategy into live pricing and fleet rules.","Ops & Setup section","Voice-to-agent steering"],
+ [10,"One single-writer controller logs every order and receipt, while our GitHub org and signed-in Azure dashboards keep the whole team synced on ops and live telemetry.","Dashboards split view","Mac mini + Azure + GitHub"],
+ [8,`We peaked at ${M(S.peak??29.8)} and third place. Then a debris chain reaction in our one orbit took the whole fleet. Every decision is on record, and the lesson is clear: spread the fleet.`,"Storm chart, second band, then Retro",`${M(S.peak??29.8)} → ${M(nev)}`]],
+walk:[
+ [10,"Getting to orbit was easy. Keeping a business alive up there is where the intelligence matters.","Site top","Hook"],
+ [18,"Our first repair failed: no robot in orbit. The agent designed a shipyard mission, and the same repair reached 99 percent.","Replay 2672 to 2736","Recovery"],
+ [18,"A rival's collision then filled our orbit with debris. Repairs failed until we learned they need avionics. We flew them up and recovered. Later a chain reaction in that same orbit took the whole fleet.","Storm chart","Two storms"],
+ [22,"Three teammates worked asynchronously: a 41-minute voice brainstorm steered Claude Fable agents, a GitHub org coordinated branches and issues, one Mac mini held the single-writer ledger, and signed-in Azure Static Web Apps hosted our planner and 10-second live telemetry.","Ops & Setup diagram + Dashboards","Human & agent ops"],
+ [22,`Every order goes into a ledger before it's sent and finishes only on its receipt. We grew from 4.1 to ${M(S.peak??29.8)} and third place, and ended at ${M(nev)}. One orbit was the risk we didn't price.`,"Storm chart, then Retro","Business and retro"]]};
+let mode="video",t=0,run=false,last=0,raf=0;
+const B=()=>SC[mode],T=()=>B().reduce((a,b)=>a+b[0],0),f=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const idx=()=>{let s=0;for(let i=0;i<B().length;i++){if(t<s+B()[i][0])return i;s+=B()[i][0]}return B().length-1};
+const start=i=>B().slice(0,i).reduce((a,b)=>a+b[0],0);
+function paint(){
+  const i=idx(),b=B()[i],over=t>T();
+  $("pclock").textContent=f(t)+" / "+f(T());$("pclock").classList.toggle("over",over);
+  $("psay").textContent=b[1];$("pscr").textContent=b[2];$("pcap").textContent=b[3];
+  let a=0;[...$("pbar").children].forEach((el,k)=>{el.firstChild.style.width=Math.max(0,Math.min(1,(t-a)/B()[k][0]))*100+"%";el.classList.toggle("over",over&&k==B().length-1);a+=B()[k][0]});
+}
+function build(){$("pbar").innerHTML=B().map(b=>`<i style="--w:${b[0]}"><u></u></i>`).join("");paint()}
+function loop(ts){if(!run)return;t+=(ts-last)/1000;last=ts;paint();raf=requestAnimationFrame(loop)}
+function toggle(){run=!run;$("pGo").textContent=run?"Pause":"Start";if(run){last=performance.now();raf=requestAnimationFrame(loop)}else cancelAnimationFrame(raf)}
+function setMode(m){mode=m;t=0;if(run)toggle();$("mVideo").setAttribute("aria-pressed",m=="video");$("mWalk").setAttribute("aria-pressed",m=="walk");build()}
+$("openPres").onclick=()=>{$("pres").classList.add("open");build();$("pGo").focus()};
+$("closePres").onclick=()=>{if(run)toggle();$("pres").classList.remove("open");$("openPres").focus()};
+$("pGo").onclick=toggle;$("pReset").onclick=()=>{t=0;if(run)toggle();paint()};
+$("pPrev").onclick=()=>{t=start(Math.max(0,idx()-1));paint()};
+$("pNext").onclick=()=>{t=Math.min(T(),start(idx()+1));paint()};
+$("mVideo").onclick=()=>setMode("video");$("mWalk").onclick=()=>setMode("walk");
+addEventListener("keydown",e=>{if(!$("pres").classList.contains("open"))return;
+  if(e.key=="Escape")$("closePres").click();
+  else if(e.code=="Space"&&e.target.tagName!="BUTTON"){e.preventDefault();toggle()}
+  else if(e.key=="ArrowRight")$("pNext").click();else if(e.key=="ArrowLeft")$("pPrev").click()});
+}
+</script>
+</body>
+</html>

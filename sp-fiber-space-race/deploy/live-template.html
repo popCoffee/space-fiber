@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>New Atlantis · Live mission view</title>
+<style>
+:root{--page:#0b0f17;--card:#141a26;--card2:#1a2231;--line:#263042;--grid:#222b3b;--axis:#3a465a;--ink:#eef2f7;--muted:#9aa7b8;
+--cash:#338ced;--nev:#00a888;--good:#0aac23;--goodtx:#53c556;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--crittx:#f07f80;--us:#00a888;--them:#3a465a}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1280px,95%);margin:auto;padding:0 0 32px}
+h1,h2,p{margin:0}.mono{font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.9px;text-transform:uppercase}
+.muted{color:var(--muted)}.num{font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 0 14px}
+.logo{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:740;letter-spacing:-.5px}
+.logo small{font-size:13px;font-weight:450;letter-spacing:0;color:var(--muted);border-left:1px solid var(--line);padding-left:11px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.live .dot{background:var(--good);box-shadow:0 0 0 0 #0aac2399;animation:pulse 1.8s infinite}.replay .dot{background:var(--cash)}.sample .dot{background:var(--warn)}.stale .dot{background:var(--crit);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #0aac2300}100%{box-shadow:0 0 0 0 #0aac2300}}
+#banner{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#2b2410;border:1px solid #5d4a12;color:#f6d98a;font-size:13px}
+#banner label{color:#fff;text-decoration:underline;cursor:pointer}#banner input{display:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.kpi .v{font-size:30px;font-weight:720;letter-spacing:-1px;margin:6px 0 2px;line-height:1.1}
+.kpi .s{font-size:12.5px;color:var(--muted)}.up{color:var(--goodtx)}.down{color:var(--crittx)}
+.meter{position:relative;height:8px;border-radius:5px;background:var(--grid);margin:12px 0 6px;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--cash)}
+.meter.ok i{background:var(--good)}.meter.warn i{background:var(--warn)}.meter.crit i{background:var(--crit)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.grid>div{display:grid;gap:14px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}h2{font-size:15px;font-weight:680;letter-spacing:-.2px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend span:not([hidden]){display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}.legend i.dash{background:repeating-linear-gradient(90deg,var(--warn) 0 5px,transparent 5px 8px)}
+#chartwrap{position:relative}#chart{display:block;width:100%;height:auto}
+#tip{position:absolute;pointer-events:none;background:#0b0f17f2;border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:12px;white-space:nowrap;z-index:2}
+#tip b{display:block;margin-bottom:3px}#tip span{display:flex;align-items:center;gap:6px}#tip i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.fleet{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ship{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:12px}
+.ship .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.ship strong{font-size:14px}
+.ship p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:5px;font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.6px;text-transform:uppercase;padding:4px 7px;border-radius:6px;border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.pill.ok{border-color:#1c5a27;background:#0f2a15;color:var(--goodtx)}.pill.warn{border-color:#6a5113;background:#2b2410;color:var(--warn)}
+.pill.bad{border-color:#6a2526;background:#2c1213;color:var(--crittx)}.pill.info{border-color:#1f4a7c;background:#0f2238;color:#84b9f3}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font:600 10.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:0 8px 8px 0}
+td{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}td.r,th.r{text-align:right;padding-right:14px}
+td small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.scroll{max-height:340px;overflow:auto}.wide{overflow-x:auto}
+.decision{position:relative;padding:0 0 14px 20px;border-left:2px solid var(--line);margin-left:5px}
+.decision:last-child{padding-bottom:0}.decision:before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--nev);border:2px solid var(--card)}
+.decision strong{display:block;font-size:14px}.decision p{font-size:13px;color:#cdd6e2;margin-top:3px}.decision .mono{color:var(--muted);margin-bottom:2px;display:block}
+.ev{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.ev:first-child{border-top:0}
+.ev .mono{color:var(--muted);padding-top:2px}.ev small{color:var(--muted);display:block}
+.lb{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;font-size:13px}
+.lb .bar{height:8px;border-radius:0 4px 4px 0;background:var(--them);margin-top:4px;min-width:2px}.lb.us .bar{background:var(--us)}.lb.us .n{font-weight:700}
+.lb .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--muted);font-size:13px;padding:6px 0}
+footer{margin-top:18px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.mini div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+.mini b{display:block;font-size:18px;font-weight:700;letter-spacing:-.4px;margin-top:2px}.mini small{display:block;color:var(--muted);font-size:11.5px}
+.sub{margin:12px 0 6px;color:var(--muted)}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}.kpi .v{font-size:26px}.logo small{display:none}.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){.live .dot{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#16324c"/><ellipse cx="16" cy="16" rx="17" ry="6" transform="rotate(-37 16 16)" fill="none" stroke="#18ad8b" stroke-width="2.2"/><circle cx="22" cy="8" r="2.6" fill="#8cf1ce"/></svg><span id="company">New Atlantis</span> <small>Live mission view</small></div>
+<div class="chips mono muted">
+<span class="chip" id="mode"><i class="dot"></i><b>…</b></span>
+<span class="chip">Tick <b id="tick" class="num">–</b></span>
+<span class="chip">Controller <b id="ctrl">–</b></span>
+<span class="chip">Updated <b id="age" class="num">–</b></span>
+<span class="chip">Submit in <b id="countdown" class="num">–</b></span>
+</div>
+</header>
+<div id="banner" hidden></div>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="grid">
+<div>
+  <div class="card">
+    <div class="head"><h2>Cash and net value</h2><div class="legend"><span><i style="background:var(--cash)"></i>Cash</span><span><i style="background:var(--nev)"></i>Net value</span><span id="floorkey"><i class="dash"></i>Cash floor</span></div></div>
+    <div id="chartwrap"><svg id="chart" viewBox="0 0 760 260" role="img" aria-label="Cash and net value over time"></svg><div id="tip" hidden></div></div>
+  </div>
+  <div class="card"><div class="head"><h2>Strategy decisions</h2><span class="muted" style="font-size:12px">Newest first, with the written reason</span></div><div id="decisions" class="scroll"></div></div>
+  <div class="card"><div class="head"><h2>Actions and receipts</h2><span class="muted" style="font-size:12px" id="actsum"></span></div><div class="scroll wide"><table><thead><tr><th>Tick</th><th>Action</th><th class="r">Cost</th><th>Status</th><th>Receipt</th></tr></thead><tbody id="actions"></tbody></table></div></div>
+</div>
+<div>
+  <div class="card"><div class="head"><h2>Fleet</h2><span class="muted" style="font-size:12px" id="fleetsum"></span></div><div class="fleet" id="fleet"></div></div>
+  <div class="card"><div class="head"><h2>Leaderboard</h2><span class="muted" style="font-size:12px">Net value</span></div><div id="leaderboard"></div></div>
+  <div class="card"><div class="head"><h2>Market</h2></div><div class="wide"><table><thead><tr><th>Commodity</th><th>Trend</th><th class="r">Price</th><th class="r" id="chg">Change</th></tr></thead><tbody id="market"></tbody></table></div></div>
+  <div class="card" id="durablecard" hidden><div class="head"><h2>Durable MCP</h2><span class="muted" style="font-size:12px" id="durablesum"></span></div><div id="durable"></div></div>
+  <div class="card"><div class="head"><h2>Recent events</h2></div><div id="events" class="scroll"></div></div>
+</div>
+</section>
+<footer><span>Read-only view. It never sends actions and holds no credentials.</span><span id="src"></span></footer>
+</main>
+
+<script type="application/json" id="sample">{"schema":1,"mode":"sample","updated_at":"2026-12-12T20:40:00Z","deadline_at":"2026-12-12T23:00:00Z","tick":1356,"company":{"id":"co-example","name":"New Atlantis","home_spaceport":"Example Spaceport"},"controller":{"state":"running","stream_epoch":1,"last_seq":4410,"gaps":0},"finance":{"cash_usd":46193940,"debt_usd":0,"credit_limit_usd":20000000,"cash_floor_usd":15000000,"net_value_usd":62904000,"history":[{"tick":1200,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1204,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1208,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1212,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1216,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1220,"cash_usd":50000000,"net_value_usd":50000000,"debt_usd":0},{"tick":1224,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1228,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1232,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1236,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1240,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1244,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1248,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1252,"cash_usd":40500000,"net_value_usd":48800000,"debt_usd":0},{"tick":1256,"cash_usd":34500000,"net_value_usd":48300000,"debt_usd":0},{"tick":1260,"cash_usd":34500000,"net_value_usd":48300000,"debt_usd":0},{"tick":1264,"cash_usd":34500000,"net_value_usd":48300000,"debt_usd":0},{"tick":1268,"cash_usd":34500000,"net_value_usd":48300000,"debt_usd":0},{"tick":1272,"cash_usd":38500000,"net_value_usd":48276000,"debt_usd":4024000},{"tick":1276,"cash_usd":38500000,"net_value_usd":48252000,"debt_usd":4048000},{"tick":1280,"cash_usd":38500000,"net_value_usd":48228000,"debt_usd":4072000},{"tick":1284,"cash_usd":39195299,"net_value_usd":48984000,"debt_usd":4096000},{"tick":1288,"cash_usd":39814503,"net_value_usd":49740000,"debt_usd":4120000},{"tick":1292,"cash_usd":40358344,"net_value_usd":50496000,"debt_usd":4144000},{"tick":1296,"cash_usd":40896842,"net_value_usd":51252000,"debt_usd":4168000},{"tick":1300,"cash_usd":41504931,"net_value_usd":52008000,"debt_usd":4192000},{"tick":1304,"cash_usd":42193561,"net_value_usd":52764000,"debt_usd":4216000},{"tick":1308,"cash_usd":38799634,"net_value_usd":53544000,"debt_usd":0},{"tick":1312,"cash_usd":39444015,"net_value_usd":54324000,"debt_usd":0},{"tick":1316,"cash_usd":40004288,"net_value_usd":55104000,"debt_usd":0},{"tick":1320,"cash_usd":40535366,"net_value_usd":55884000,"debt_usd":0},{"tick":1324,"cash_usd":41119003,"net_value_usd":56664000,"debt_usd":0},{"tick":1328,"cash_usd":41788631,"net_value_usd":57444000,"debt_usd":0},{"tick":1332,"cash_usd":42498623,"net_value_usd":58224000,"debt_usd":0},{"tick":1336,"cash_usd":43166240,"net_value_usd":59004000,"debt_usd":0},{"tick":1340,"cash_usd":43747704,"net_value_usd":59784000,"debt_usd":0},{"tick":1344,"cash_usd":44278444,"net_value_usd":60564000,"debt_usd":0},{"tick":1348,"cash_usd":44840526,"net_value_usd":61344000,"debt_usd":0},{"tick":1352,"cash_usd":45487199,"net_value_usd":62124000,"debt_usd":0},{"tick":1356,"cash_usd":46193940,"net_value_usd":62904000,"debt_usd":0}]},"vehicles":[{"id":"veh-1","name":"Bensalem I","kind":"Launch vehicle","status":"In orbit","location":"Low Earth orbit","detail":"Relay payload deployed and earning"},{"id":"veh-2","name":"Salomon's House","kind":"Comms relay","status":"Operating","location":"Low Earth orbit","detail":"Leasing bandwidth to two companies"},{"id":"veh-3","name":"Bensalem II","kind":"Launch vehicle","status":"Building","location":"Home spaceport","detail":"Ready in about 30 ticks","progress":0.62},{"id":"veh-4","name":"Lantern","kind":"Survey probe","status":"In transit","location":"Earth to Moon","detail":"Arrives tick 1410","progress":0.35}],"decisions":[{"tick":1224,"title":"Buy one launch vehicle and a relay payload","reason":"A relay earns from other companies' traffic every tick, so it pays back without depending on a mineral find. Cash stays far above the floor after the purchase.","confidence":"high","action_ids":["act-001","act-002"]},{"tick":1272,"title":"Take a small, short credit line","reason":"The second vehicle's deposit was due before relay income arrived. Borrowing 4M for about 36 ticks costs less than delaying the build, and repayment is scheduled as soon as cash clears the floor by 10M.","confidence":"medium","action_ids":["act-004"]},{"tick":1308,"title":"Repay all debt early","reason":"Relay income is steady and interest compounds every tick. Debt is subtracted from net value, so clearing it lifts our rank immediately.","confidence":"high","action_ids":["act-006"]},{"tick":1340,"title":"Offer survey data under licence instead of mining ourselves","reason":"Three companies asked about lunar deposits on the public channel. Selling what Lantern learns matches the New Atlantis idea that knowledge is the currency, and needs no further capital.","confidence":"medium","action_ids":["act-007"]}],"actions":[{"id":"act-001","tick_sent":1224,"type":"buy_vehicle","summary":"Order launch vehicle Bensalem I","cost_usd":8000000,"status":"confirmed","receipt":{"tick":1225,"ok":true,"summary":"Vehicle created"}},{"id":"act-002","tick_sent":1224,"type":"buy_module","summary":"Comms relay payload","cost_usd":1500000,"status":"confirmed","receipt":{"tick":1225,"ok":true,"summary":"Module created"}},{"id":"act-003","tick_sent":1256,"type":"buy_vehicle","summary":"Deposit on Bensalem II","cost_usd":6000000,"status":"confirmed","receipt":{"tick":1257,"ok":true,"summary":"Build started"}},{"id":"act-004","tick_sent":1272,"type":"draw_credit","summary":"Draw 4M venture credit","cost_usd":80000,"status":"confirmed","receipt":{"tick":1273,"ok":true,"summary":"Credit drawn"}},{"id":"act-005","tick_sent":1290,"type":"launch","summary":"Launch Lantern survey probe","cost_usd":900000,"status":"failed","receipt":{"tick":1291,"ok":false,"summary":"Rejected: launch window closed"}},{"id":"act-006","tick_sent":1308,"type":"repay_credit","summary":"Repay all venture credit","cost_usd":4100000,"status":"confirmed","receipt":{"tick":1309,"ok":true,"summary":"Debt cleared"}},{"id":"act-007","tick_sent":1340,"type":"post_offer","summary":"Offer lunar survey licence to three companies","cost_usd":0,"status":"confirmed","receipt":{"tick":1341,"ok":true,"summary":"Offer posted"}},{"id":"act-008","tick_sent":1356,"type":"sell_order","summary":"Sell 200 units of relay bandwidth","cost_usd":0,"status":"queued","receipt":null}],"events":[{"tick":1356,"kind":"order_fill","summary":"Bandwidth lease renewed by Example Orbital"},{"tick":1353,"kind":"telemetry_pulse","summary":"Lantern is 35% of the way to the Moon"},{"tick":1347,"kind":"dm_received","summary":"Example Mining asked for a quote on survey data"},{"tick":1341,"kind":"action_receipt","summary":"Offer posted"},{"tick":1309,"kind":"action_receipt","summary":"Debt cleared"},{"tick":1291,"kind":"action_receipt","summary":"Launch rejected: window closed"},{"tick":1284,"kind":"event","summary":"Solar storm warning for low Earth orbit"}],"leaderboard":[{"rank":1,"name":"Example Orbital","net_value_usd":72304000},{"rank":2,"name":"Example Mining","net_value_usd":66004000},{"rank":3,"name":"New Atlantis","net_value_usd":62904000,"is_us":true},{"rank":4,"name":"Example Launch Co","net_value_usd":57704000},{"rank":5,"name":"Example Power","net_value_usd":51104000},{"rank":6,"name":"Example Tourism","net_value_usd":41904000}],"market":[{"commodity":"Relay bandwidth","unit":"unit","price_usd":4200,"change_pct":6.3,"history":[3950.0,4050.96,3975.06,3944.73,4079.53,4126.19,4030.45,4059.53,4198.86,4184.95,4100.28,4187.08]},{"commodity":"Propellant","unit":"tonne","price_usd":118000,"change_pct":-2.1,"history":[120500.0,122659.87,119424.06,117578.65,120770.63,121274.13,117433.03,117399.97,120730.22,119385.74,115882.58,117610.41]},{"commodity":"Water ice","unit":"tonne","price_usd":64000,"change_pct":11.8,"history":[57200.0,58948.06,58134.86,57981.67,60219.67,61181.47,60080.94,60788.05,63091.68,63176.27,62236.16,63779.15]},{"commodity":"Platinum group","unit":"kg","price_usd":31500,"change_pct":-0.4,"history":[31600.0,32215.24,31415.52,30980.41,31866.32,32047.19,31088.73,31128.9,32051.06,31747.32,30877.49,31379.43]}]}</script>
+<script>
+"use strict";
+// Reads data/status.json (written by the controller, gitignored) every few seconds.
+// Falls back to the embedded synthetic sample when that file is missing or the page is opened straight from disk.
+const SOURCE = "data/status.json", POLL_MS = 3000, STALE_S = 45;
+const DEFAULT_DEADLINE = "2026-12-12T23:00:00Z"; // 3 PM Pacific
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => (typeof v === "number" && isFinite(v)) ? v : null;
+const arr = v => Array.isArray(v) ? v : [];
+function money(v){v=num(v);if(v===null)return "–";const a=Math.abs(v),s=v<0?"−":"";
+  if(a>=1e9)return s+"$"+(a/1e9).toFixed(2)+"B";if(a>=1e6)return s+"$"+(a/1e6).toFixed(2)+"M";if(a>=1e4)return s+"$"+(a/1e3).toFixed(1)+"K";return s+"$"+Math.round(a).toLocaleString("en-US")}
+function pct(v){v=num(v);return v===null?"–":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%"}
+const tone = s => {s=String(s||"").toLowerCase();
+  if(/fail|lost|destroy|error|abort|reject|critical|dead/.test(s))return "bad";
+  if(/queue|pending|wait|build|transit|burn|launch|fuel|paused|warn|dedup/.test(s))return "warn";
+  if(/confirm|ok|ready|nominal|running|active|orbit|landed|docked|operat|earning|success/.test(s))return "ok";return "info"};
+const pill = s => `<span class="pill ${tone(s)}">${esc(s||"unknown")}</span>`;
+
+let data=null, usingSample=false, lastOk=0;
+
+function render(d){
+  data=d; const f=d.finance||{}, hist=arr(f.history);
+  $("company").textContent=(d.company&&d.company.name)||"New Atlantis";
+  $("tick").textContent=num(d.tick)===null?"–":d.tick.toLocaleString("en-US");
+  const c=d.controller||{}; $("ctrl").textContent=c.state||"–";
+  // KPIs
+  const cash=num(f.cash_usd), floor=num(f.cash_floor_usd), debt=num(f.debt_usd)||0, limit=num(f.credit_limit_usd), nev=num(f.net_value_usd);
+  const first=hist[0]||{}, dCash=cash!==null&&num(first.cash_usd)!==null?cash-first.cash_usd:null, dNev=nev!==null&&num(first.net_value_usd)!==null?nev-first.net_value_usd:null;
+  const delta=v=>v===null?"":`<span class="${v>=0?"up":"down"}">${v>=0?"▲":"▼"} ${money(Math.abs(v))}</span> since start of window`;
+  let headroom="", cls="ok", w=100;
+  if(cash!==null&&floor!==null){const h=cash-floor; w=Math.max(0,Math.min(100,floor>0?h/floor*50:100)); cls=h<=0?"crit":h<floor*.5?"warn":"ok";
+    headroom=`<div class="meter ${cls}"><i style="width:${w}%"></i></div><div class="s">${h>=0?money(h)+" above":money(-h)+" below"} the ${money(floor)} floor</div>`}
+  let credit=`<div class="s">${debt>0?"Interest is accruing":"No borrowing"}</div>`;
+  if(limit){const u=Math.min(100,debt/limit*100);credit=`<div class="meter ${u>60?"crit":u>25?"warn":"ok"}"><i style="width:${Math.max(u,debt>0?2:0)}%"></i></div><div class="s">${u.toFixed(0)}% of ${money(limit)} credit used</div>`}
+  const acts=arr(d.actions), st=a=>String(a.status||"").toLowerCase();
+  const conf=acts.filter(a=>st(a)==="confirmed").length, fail=acts.filter(a=>st(a)==="failed").length, pend=acts.length-conf-fail;
+  const me=arr(d.leaderboard).find(r=>r.is_us);
+  $("kpis").innerHTML=
+   `<div class="card kpi"><div class="mono muted">Cash</div><div class="v num">${money(cash)}</div><div class="s">${delta(dCash)}</div>${headroom}</div>
+    <div class="card kpi"><div class="mono muted">Debt</div><div class="v num">${money(debt)}</div>${credit}</div>
+    <div class="card kpi"><div class="mono muted">Net value</div><div class="v num">${money(nev)}</div><div class="s">${delta(dNev)}</div><div class="s" style="margin-top:8px">${me&&num(me.rank)!==null?`Rank <b style="color:var(--ink)">#${me.rank}</b> of ${num(d.leaderboard_total)||arr(d.leaderboard).length}`:"Debt is already subtracted"}</div></div>
+    <div class="card kpi"><div class="mono muted">Actions confirmed</div><div class="v num">${conf}<span class="muted" style="font-size:18px;font-weight:500"> / ${acts.length}</span></div><div class="meter ok"><i style="width:${acts.length?conf/acts.length*100:0}%"></i></div><div class="s">${pend} waiting for a receipt · ${fail} failed</div></div>`;
+  $("floorkey").hidden=floor===null;
+  chart(hist,floor);
+  // Fleet
+  const v=arr(d.vehicles); $("fleetsum").textContent=v.length?v.length+(v.length===1?" asset":" assets"):"";
+  $("fleet").innerHTML=v.length?v.map(x=>`<div class="ship"><div class="t"><strong>${esc(x.name||x.id)}</strong>${pill(x.status)}</div><p>${esc([x.kind,x.location].filter(Boolean).join(" · "))}</p>${x.detail?`<p>${esc(x.detail)}</p>`:""}${num(x.progress)!==null?`<div class="meter"><i style="width:${Math.max(0,Math.min(1,x.progress))*100}%"></i></div>`:""}</div>`).join(""):`<div class="empty">No vehicles or installations yet.</div>`;
+  // Decisions
+  const dec=arr(d.decisions).slice().sort((a,b)=>(b.tick||0)-(a.tick||0));
+  $("decisions").innerHTML=dec.length?dec.map(x=>`<div class="decision"><span class="mono">Tick ${esc(x.tick??"–")}${x.confidence?` · ${esc(x.confidence)} confidence`:""}${arr(x.action_ids).length?` · ${arr(x.action_ids).length} action${arr(x.action_ids).length>1?"s":""}`:""}</span><strong>${esc(x.title)}</strong><p>${esc(x.reason)}</p></div>`).join(""):`<div class="empty">No decisions recorded yet.</div>`;
+  // Actions
+  $("actsum").textContent=acts.length?`${conf} confirmed · ${pend} pending · ${fail} failed`:"";
+  const as=acts.slice().sort((a,b)=>(b.tick_sent||0)-(a.tick_sent||0));
+  $("actions").innerHTML=as.length?as.map(a=>{const r=a.receipt;return `<tr><td class="num">${esc(a.tick_sent??"–")}</td><td><b>${esc(a.type)}</b><small>${esc(a.summary)}</small></td><td class="r num">${num(a.cost_usd)===null?"–":money(a.cost_usd)}</td><td>${pill(a.status)}</td><td>${r?`${esc(r.summary||"")}<small>tick ${esc(r.tick??"–")}</small>`:`<span class="muted">Not yet received</span>`}</td></tr>`}).join(""):`<tr><td colspan="5" class="empty">No actions sent yet.</td></tr>`;
+  // Leaderboard
+  const lb=arr(d.leaderboard).slice().sort((a,b)=>(a.rank||0)-(b.rank||0)), max=Math.max(1,...lb.map(r=>num(r.net_value_usd)||0));
+  $("leaderboard").innerHTML=lb.length?lb.map(r=>`<div class="lb${r.is_us?" us":""}"><span class="muted num">${esc(r.rank??"")}</span><div><div class="n">${esc(r.name)}${r.is_us?" · us":""}</div><div class="bar" style="width:${Math.max(0,(num(r.net_value_usd)||0)/max*100)}%"></div></div><span class="num">${money(r.net_value_usd)}</span></div>`).join(""):`<div class="empty">Not available. Team tokens cannot read the public leaderboard, so this fills in only if the controller gets rankings another way.</div>`;
+  // Market
+  const m=arr(d.market);
+  $("market").innerHTML=m.length?m.map(x=>{const ch=num(x.change_pct);return `<tr><td>${esc(x.commodity)}</td><td>${spark(arr(x.history))}</td><td class="r num">${money(x.price_usd)}${x.unit?`<small>per ${esc(x.unit)}</small>`:""}</td><td class="r num ${ch===null?"":ch>=0?"up":"down"}">${ch===null?"–":(ch>=0?"▲ ":"▼ ")+pct(ch).replace(/^[+−]/,"")}</td></tr>`}).join(""):`<tr><td colspan="4" class="empty">No prices recorded yet.</td></tr>`;
+  $("chg").textContent=(m[0]&&m[0].change_basis)||"Change";
+  // Durable MCP usage and reconnaissance
+  const du=d.durable; $("durablecard").hidden=!du;
+  if(du){const n=v=>num(v)===null?"–":v, ms=v=>num(v)===null?"–":Math.round(v)+" ms", er=num(du.error_rate_pct), tools=arr(du.tools), rf=arr(du.rfps), ls=arr(du.listings);
+    const seen=Date.parse(du.last_call_at), ago=isFinite(seen)?Math.max(0,(Date.now()-seen)/1000):null;
+    $("durablesum").textContent=ago===null?"":"Last call "+(ago<90?Math.round(ago)+"s":Math.round(ago/60)+"m")+" ago";
+    $("durable").innerHTML=`<div class="mini">
+      <div><span class="mono muted">Calls</span><b class="num">${esc(n(du.calls))}</b><small>${esc(n(du.errors))} failed</small></div>
+      <div><span class="mono muted">Median latency</span><b class="num">${esc(ms(du.p50_ms))}</b><small>95th ${esc(ms(du.p95_ms))}</small></div>
+      <div><span class="mono muted">Error rate</span><b class="num ${er>5?"down":""}">${er===null?"–":er.toFixed(1)+"%"}</b><small>${er===null?"":er>5?"Needs a look":"Healthy"}</small></div>
+      <div><span class="mono muted">Rank</span><b class="num">${num(du.rank)===null?"–":"#"+esc(du.rank)}</b><small>${num(du.rank_of)===null?"":"of "+esc(du.rank_of)}</small></div>
+      <div><span class="mono muted">Gap to next</span><b class="num">${esc(money(du.gap_to_next_usd))}</b><small>to move up one place</small></div>
+      <div><span class="mono muted">Lead</span><b class="num">${esc(money(du.lead_over_prev_usd))}</b><small>over the team behind · leader ${esc(money(du.leader_net_value_usd))}</small></div></div>
+      ${tools.length?`<div class="s muted" style="font-size:12.5px">Most used: ${tools.map(x=>esc(x.name)+" ×"+esc(x.calls)).join(" · ")}</div>`:""}
+      <div class="mono sub">Open RFPs${num(du.rfps_open_count)===null?"":" · "+esc(du.rfps_open_count)}</div>
+      ${rf.length?rf.map(x=>`<div class="ev" style="grid-template-columns:1fr auto"><div>${esc(x.title)}${num(x.deadline_tick)===null?"":`<small>closes tick ${esc(x.deadline_tick)}</small>`}</div><span class="num">${num(x.reward_usd)===null?"":esc(money(x.reward_usd))}</span></div>`).join(""):`<div class="empty">${du.rfps_open_count?"Details not available.":"None open right now."}</div>`}
+      ${ls.length?`<div class="mono sub">Rival listings · ours ${esc(n(du.our_listings))} listed, ${esc(n(du.our_contracts))} contracts</div><table><thead><tr><th>Kind</th><th class="r">Offers</th><th class="r">Lowest price</th></tr></thead><tbody>${ls.map(x=>`<tr><td>${esc(x.kind)}</td><td class="r num">${esc(n(x.offers))}</td><td class="r num">${esc(money(x.min_price_usd))}</td></tr>`).join("")}</tbody></table>`:""}`}
+  // Events
+  const ev=arr(d.events).slice().sort((a,b)=>(b.tick||0)-(a.tick||0)).slice(0,60);
+  $("events").innerHTML=ev.length?ev.map(e=>`<div class="ev"><span class="mono num">${esc(e.tick??"–")}</span><div>${esc(e.summary)}<small>${esc(e.kind||"")}</small></div></div>`).join(""):`<div class="empty">No events yet.</div>`;
+  $("src").textContent=usingSample?"Showing built-in sample data":"Source: "+SOURCE;
+  clock();
+}
+
+function spark(h){h=h.map(num).filter(v=>v!==null);if(h.length<2)return "";const lo=Math.min(...h),hi=Math.max(...h),W=70,H=20;
+  const p=h.map((v,i)=>`${(i/(h.length-1)*W).toFixed(1)},${(H-2-(hi===lo?.5:(v-lo)/(hi-lo))*(H-4)).toFixed(1)}`).join(" ");
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${p}" fill="none" stroke="#9aa7b8" stroke-width="1.5" stroke-linejoin="round"/></svg>`}
+
+const G={l:58,r:84,t:12,b:26,W:760,H:260}; let cs=null;
+function chart(hist,floor){
+  const svg=$("chart"); hist=hist.filter(h=>num(h.tick)!==null);
+  if(hist.length<2){svg.innerHTML=`<text x="380" y="130" fill="#9aa7b8" font-size="13" text-anchor="middle">Waiting for at least two snapshots</text>`;cs=null;return}
+  const vals=[]; hist.forEach(h=>{[h.cash_usd,h.net_value_usd].forEach(v=>num(v)!==null&&vals.push(v))}); if(floor!==null)vals.push(floor);
+  let lo=Math.min(...vals),hi=Math.max(...vals); const pad=Math.max((hi-lo)*.12,Math.abs(hi)*.01,1); hi+=pad; lo-=pad;
+  const t0=hist[0].tick,t1=hist[hist.length-1].tick, x=t=>G.l+(t-t0)/(t1-t0||1)*(G.W-G.l-G.r), y=v=>G.t+(hi-v)/(hi-lo)*(G.H-G.t-G.b);
+  let s=""; for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,yy=y(v).toFixed(1);s+=`<line x1="${G.l}" x2="${G.W-G.r}" y1="${yy}" y2="${yy}" stroke="#222b3b"/><text x="${G.l-8}" y="${+yy+4}" fill="#9aa7b8" font-size="11" text-anchor="end">${esc(money(v))}</text>`}
+  [t0,Math.round((t0+t1)/2),t1].forEach((t,i)=>s+=`<text x="${x(t).toFixed(1)}" y="${G.H-7}" fill="#9aa7b8" font-size="11" text-anchor="${["start","middle","end"][i]}">tick ${t}</text>`);
+  const ends=[]; const line=(k,col,name)=>{const pts=hist.filter(h=>num(h[k])!==null);if(pts.length<2)return;
+    s+=`<polyline points="${pts.map(h=>x(h.tick).toFixed(1)+","+y(h[k]).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const e=pts[pts.length-1];s+=`<circle cx="${x(e.tick).toFixed(1)}" cy="${y(e[k]).toFixed(1)}" r="4" fill="${col}" stroke="#141a26" stroke-width="2"/>`;ends.push({y:y(e[k]),name})};
+  if(floor!==null){const fy=y(floor).toFixed(1);s+=`<line x1="${G.l}" x2="${G.W-G.r}" y1="${fy}" y2="${fy}" stroke="#fbb315" stroke-width="1.5" stroke-dasharray="5 4"/>`;ends.push({y:+fy,name:"Floor"})}
+  line("net_value_usd","#00a888","Net value"); line("cash_usd","#338ced","Cash");
+  ends.sort((a,b)=>a.y-b.y); for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+  ends.forEach(e=>s+=`<text x="${G.W-G.r+10}" y="${(e.y+4).toFixed(1)}" fill="#eef2f7" font-size="12">${esc(e.name)}</text>`);
+  s+=`<line id="xh" y1="${G.t}" y2="${G.H-G.b}" stroke="#9aa7b8" stroke-width="1" visibility="hidden"/><rect id="hit" x="${G.l}" y="${G.t}" width="${G.W-G.l-G.r}" height="${G.H-G.t-G.b}" fill="transparent"/>`;
+  svg.innerHTML=s; cs={hist,x,floor};
+  const hit=svg.querySelector("#hit"); hit.addEventListener("mousemove",hover); hit.addEventListener("mouseleave",()=>{$("tip").hidden=true;svg.querySelector("#xh").setAttribute("visibility","hidden")});
+}
+function hover(ev){if(!cs)return;const svg=$("chart"),r=svg.getBoundingClientRect(),sx=(ev.clientX-r.left)/r.width*G.W;
+  let best=cs.hist[0];cs.hist.forEach(h=>{if(Math.abs(cs.x(h.tick)-sx)<Math.abs(cs.x(best.tick)-sx))best=h});
+  const px=cs.x(best.tick),xh=svg.querySelector("#xh");xh.setAttribute("x1",px);xh.setAttribute("x2",px);xh.setAttribute("visibility","visible");
+  const tip=$("tip");tip.innerHTML=`<b>Tick ${esc(best.tick)}</b><span><i style="background:#338ced"></i>Cash ${esc(money(best.cash_usd))}</span><span><i style="background:#00a888"></i>Net value ${esc(money(best.net_value_usd))}</span>${num(best.debt_usd)?`<span><i style="background:#f18a59"></i>Debt ${esc(money(best.debt_usd))}</span>`:""}${cs.floor!==null?`<span><i style="background:#fbb315"></i>Floor ${esc(money(cs.floor))}</span>`:""}`;
+  tip.hidden=false;const left=px/G.W*r.width;tip.style.left=(left>r.width*.6?left-tip.offsetWidth-12:left+12)+"px";tip.style.top="14px"}
+
+function clock(){
+  if(!data)return; const now=Date.now(), up=Date.parse(data.updated_at), age=isFinite(up)?Math.max(0,(now-up)/1000):null;
+  const mode=usingSample?"sample":String(data.mode||"live").toLowerCase(), stale=!usingSample&&mode==="live"&&age!==null&&age>STALE_S;
+  $("mode").className="chip "+(stale?"stale":mode==="live"||mode==="replay"?mode:"sample"); $("mode").querySelector("b").textContent=stale?"Stale":mode==="live"?"Live":mode==="replay"?"Replay":"Sample data";
+  $("age").textContent=usingSample||age===null?"–":age<90?Math.round(age)+"s ago":age<5400?Math.round(age/60)+"m ago":Math.round(age/3600)+"h ago";
+  const left=(Date.parse(data.deadline_at||DEFAULT_DEADLINE)-now)/1000;
+  $("countdown").textContent=!isFinite(left)?"–":left<=0?"closed":`${Math.floor(left/3600)}h ${String(Math.floor(left%3600/60)).padStart(2,"0")}m`;
+}
+
+function sample(why){usingSample=true;const b=$("banner");b.hidden=false;
+  b.innerHTML=`<b>Showing sample data, not the real company.</b> ${esc(why)} <label>Load a status file by hand<input type="file" id="pick" accept=".json,application/json"></label>.`;
+  $("pick").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{usingSample=false;b.hidden=true;manual=true;render(JSON.parse(t))}).catch(()=>{b.firstChild.textContent="That file is not valid JSON. "})});
+  render(JSON.parse($("sample").textContent))}
+let manual=false;
+async function poll(){
+  if(manual)return;
+  if(location.protocol==="file:"){if(!data)sample("This page was opened straight from disk, so it cannot read the live file. Run the small local server described in docs/live-view.md, or");return}
+  try{const r=await fetch(SOURCE+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();usingSample=false;$("banner").hidden=true;lastOk=Date.now();render(d)}
+  catch(e){if(!data||usingSample){if(!data)sample("The controller has not written "+SOURCE+" yet. This page will switch over by itself when it appears, or you can");}
+    else{const b=$("banner");b.hidden=false;b.textContent="Could not refresh the status file. Showing the last good copy.";}}
+}
+poll(); setInterval(poll,POLL_MS); setInterval(clock,1000);
+</script>
+</body>
+</html>

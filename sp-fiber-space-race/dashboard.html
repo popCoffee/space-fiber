@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>New Atlantis · Mission planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#19273d;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sea:#007962;--line:#e1e6ec;--muted:#54657a}
+main{width:min(1150px,93%);margin:auto;padding-bottom:36px}header,.row,nav,.logo,.line,.tag,footer{display:flex;align-items:center}
+header,.row,footer{justify-content:space-between;gap:12px}header{padding:21px 0}.logo{gap:10px;font-size:20px;font-weight:760;letter-spacing:-.65px}
+.mono,.tag,time{font:600 11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1px;text-transform:uppercase}
+.logo small{font-size:14px;font-weight:450;letter-spacing:0;border-left:1px solid #c3cdd7;padding-left:12px;color:var(--muted)}
+.tag{display:inline-flex;gap:7px;border-radius:7px;padding:5px 9px;color:#116a59;background:#e1f5eb;letter-spacing:.6px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:linear-gradient(105deg,#0c1c32 35%,#163552);color:white;padding:32px 36px 36px}
+.sky{position:absolute;z-index:-1;right:0;bottom:0;height:100%;width:56%}.hero .mono{color:#79e6c8;letter-spacing:1.7px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,3.4vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:13px 0 12px;max-width:64%}
+.hero p{max-width:54%;color:#dce7f3;font-size:16px}.hero .line{gap:10px;margin-top:24px;font-size:13px;flex-wrap:wrap}
+.hero time{color:#ffe1ac;font-size:13px;letter-spacing:0}.hero .line span{color:#adc2dc}
+.grid{display:grid;grid-template-columns:minmax(0,1.84fr) minmax(300px,1fr);gap:20px;margin:20px 0;align-items:start}
+.card{background:white;border-radius:17px;border:1px solid var(--line);padding:23px;box-shadow:0 3px 8px #1d334905}
+aside{display:grid;gap:16px}h2{font-size:20px;letter-spacing:-.55px}h3{font-size:16px;letter-spacing:-.2px}
+p,.muted,footer{color:var(--muted)}.muted,footer{font-size:13px}.metric{font-size:14px;font-weight:650;color:var(--sea)}
+progress{display:block;appearance:none;width:100%;height:7px;border:0;background:#edf1f4;border-radius:8px;overflow:hidden;margin:14px 0 15px}
+progress::-webkit-progress-bar{background:#edf1f4}progress::-webkit-progress-value{background:#079b80;border-radius:8px}progress::-moz-progress-bar{background:#079b80}
+.next{border-radius:10px;padding:12px 14px;margin-bottom:18px;background:#e8f6f2;font-size:14px;color:#154d43}
+.next .mono{color:var(--sea);margin-right:10px}button,input{font:inherit;cursor:pointer}button{background:none;border:0;color:#405069}
+nav{gap:4px;background:#f1f3f7;padding:4px;border-radius:11px;margin:0 0 17px;flex-wrap:wrap}
+nav button{flex:1;white-space:nowrap;padding:9px 8px;border-radius:8px;font-size:14px;font-weight:570}
+nav button[aria-pressed=true]{color:#fff;background:#182f49}nav small{font-size:12px;opacity:.85;margin-left:5px}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e79525;outline-offset:3px}
+#description{font-size:14px;margin:4px 0 8px}label{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label:hover strong{color:var(--sea)}label input{accent-color:var(--sea);margin:2px 0 0;flex:none;width:19px;height:19px}label strong{display:block;font-weight:610}
+label .muted{display:block;margin-top:2px}label:has(:checked) strong{color:var(--sea)}.foot{margin-top:16px;font-size:12px;color:var(--muted)}
+.foot button{color:var(--sea);padding:4px 0;font-weight:650}.foot button:hover{text-decoration:underline}
+.eyebrow{color:var(--sea);margin-bottom:8px}.flow{margin-top:16px}.node{display:flex;align-items:center;gap:12px}
+.node b{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:12px;background:#e5f4f1;color:#137963}
+.node svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.node strong{display:block;font-size:14px}.node p,.card p.small{font-size:13px}.path{border-left:2px dotted #aebfc9;margin:5px 0 5px 19px;height:23px;padding-left:31px;font-size:12px;color:var(--muted)}
+.cloud{background:#e6eef9;color:#254c74;padding:12px 14px;border-radius:10px;margin-top:17px;font-size:13px}.cloud strong{display:block;font-size:14px;margin-bottom:4px}
+.agenda{margin-top:10px}.agenda div{display:grid;grid-template-columns:83px 1fr;gap:10px;padding:7px 0;font-size:14px}
+.agenda time{font-size:12px;letter-spacing:0;color:var(--muted)}.agenda .end,.end time{color:#994d0d;font-weight:700}
+footer{flex-wrap:wrap;padding:0 2px}footer .line{gap:14px;flex-wrap:wrap}a{color:#16645d;text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}.hero{padding:26px}.hero p{max-width:65%}.sky{right:-9%}}
+@media(max-width:620px){main{width:94%}aside{grid-template-columns:1fr}.card{padding:17px}.hero{padding:22px 18px 24px}.sky{width:94%;height:80%;right:-34%;opacity:.38}.hero p,h1{max-width:100%}.hero p{font-size:15px}.hero .line{margin-top:16px}.logo small{display:none}header{padding:15px 2px}header .mono{font-size:10px}.grid{gap:14px;margin:14px 0}.foot{flex-wrap:wrap}nav button{padding:9px 6px;font-size:13px}nav small{display:block;margin:0}.next .mono{display:block}h2{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#112940"/><ellipse cx="16" cy="16" rx="17" ry="6" transform="rotate(-37 16 16)" fill="none" stroke="#18ad8b" stroke-width="2.2"/><circle cx="22" cy="8" r="2.6" fill="#8cf1ce"/></svg>SpaceSim <small>Mission planner</small></div><span class="mono muted">Sat · Dec 12, 2026 · PT</span></header>
+<section class="hero">
+<svg class="sky" viewBox="0 0 600 270" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="planet" cx=".32" cy=".08" r=".89"><stop stop-color="#67e9d2"/><stop offset=".15" stop-color="#2388a1"/><stop offset=".52" stop-color="#184568"/><stop offset="1" stop-color="#061629"/></radialGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#bdfff0"/><stop offset=".64" stop-color="#327a9d" stop-opacity="0"/></linearGradient>
+<pattern id="stars" width="165" height="106" patternUnits="userSpaceOnUse"><g fill="#def9ff"><circle cx="64" cy="41" r=".8"/><circle cx="127" cy="65" r="1.2"/><circle cx="118" cy="6" r=".6"/><circle cx="26" cy="96" r=".9"/><circle cx="40" cy="16" r=".6"/><circle cx="88" cy="83" r=".5"/></g></pattern>
+<clipPath id="disc"><circle cx="422" cy="242" r="162"/></clipPath>
+</defs>
+<rect width="600" height="270" fill="url(#stars)" opacity=".65"/>
+<g transform="rotate(-23 422 242)" fill="none" stroke="#86cbe4"><ellipse cx="422" cy="242" rx="259" ry="104" opacity=".4"/><ellipse cx="422" cy="242" rx="286" ry="145" opacity=".22"/></g>
+<circle cx="422" cy="242" r="162" fill="url(#planet)" stroke="url(#rim)" stroke-width="4"/>
+<g clip-path="url(#disc)" fill="none" transform="rotate(-25 422 242)" stroke="#b6fff1" opacity=".17"><ellipse cx="422" cy="242" rx="83" ry="162"/><ellipse cx="422" cy="242" rx="142" ry="162"/><path d="M422 80V405M260 242H584"/><ellipse cx="422" cy="185" rx="155" ry="22"/><ellipse cx="422" cy="132" rx="122" ry="15"/></g>
+<path d="M190 300Q373 346 583 154T692 123" stroke="#b2ffed" stroke-width="1.8" fill="none"/>
+<g transform="translate(464 243) rotate(-34)"><circle r="15" fill="#fdc272" opacity=".2"/><circle r="5" fill="#ffca81"/></g>
+<g transform="translate(296 74) rotate(-19)" stroke="#a6ede5" stroke-width="1.5"><path d="M-39 0H39M0 -4V-20"/><rect x="-49" y="-10" width="33" height="20" fill="#20516a"/><rect x="16" y="-10" width="33" height="20" fill="#20516a"/><path d="M27 -10V10M38 -10V10M-27 -10V10M-38 -10V10M-49 0H49"/><rect x="-10" y="-12" width="20" height="24" rx="3" fill="#b1efe0"/><path d="M-8 16Q0 28 8 16Z" fill="#ffcf83" stroke="#ffcf83"/></g>
+</svg>
+<div class="mono">Systems of Intelligence · Space Race</div>
+<h1>New Atlantis</h1>
+<p>Company verified · Anthropic credits received<br>Claim work on the team board. Agree on one live operator before submitting orders.</p>
+<div class="line"><a style="color:#ffe1ac" href="#" rel="noopener">Live dashboard ↗</a><a style="color:#79e6c8" href="https://github.com/orgs/New-Atlantis-Space/projects/1" target="_blank" rel="noopener">Team board ↗</a><a style="color:#79e6c8" href="https://github.com/New-Atlantis-Space/SpaceSim/issues" target="_blank" rel="noopener">Issues ↗</a><a style="color:#79e6c8" href="https://space-race.durableintel.com/#/console" target="_blank" rel="noopener">Console ↗</a> <span>·</span> Submit by <time>3:00 PM PT</time></div>
+</section>
+<div class="grid">
+<section class="card">
+<div class="row"><h2>Personal checklist</h2><span id="count" class="metric"></span></div>
+<progress id="progress" aria-label="Tasks completed"></progress>
+<div class="next" aria-live="polite"><span class="mono">Up next</span><strong id="next"></strong></div>
+<nav id="tabs" aria-label="Choose a phase"></nav>
+<h3 id="phase"></h3><p id="description"></p>
+<div id="tasks"></div>
+<div class="row foot"><span id="storage"></span><button id="jump">Go to next task →</button></div>
+</section>
+<aside>
+<section class="card">
+<div class="mono eyebrow">Proposed setup</div>
+<h2>What runs where?</h2>
+<div class="flow">
+<div class="node"><b><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 19H22M8 10h3l2-3 2 5 2-2"/></svg></b><div><strong>Any device · Azure planner</strong><p>Open the checklist with GitHub sign-in or use the offline copy.</p></div></div>
+<div class="path">↕ Remote development</div>
+<div class="node"><b><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h1M7 17h1M14 7h3M14 17h3"/></svg></b><div><strong>Mac mini · development</strong><p>Save events, ask Claude for decisions and track unfinished work with Durable.</p></div></div>
+<div class="path">↕ Actions and results</div>
+<div class="node"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0"/></svg></b><div><strong>Event server · shared world</strong><p>Simulates physics, markets and other teams.</p></div></div>
+</div>
+<div class="cloud"><strong>Azure · control center online</strong>Static Web Apps hosts the planner. Container Apps can run the controller later. No simulation service is running yet.</div>
+</section>
+<section class="card">
+<div class="row"><h2>Saturday</h2><span class="tag">Pacific time</span></div>
+<div class="agenda">
+<div><time>9:30 AM</time>Check in and check Discord</div>
+<div><time>10:00 AM</time>Kickoff and rules</div>
+<div><time>10:30 AM</time>Start building</div>
+<div><time>12:30 PM</time>Lunch</div>
+<div class="end"><time>3:00 PM</time>Submissions close</div>
+<div><time>4:30 PM</time>Six teams demo live</div>
+</div>
+</section>
+</aside>
+</div>
+<footer><span>Planning snapshot · No live account or simulation data</span><div class="line">
+<a href="https://mntnview-hack.durableintel.com/" target="_blank" rel="noopener">Event</a><a href="https://mntnview-hack.durableintel.com/quickstart" target="_blank" rel="noopener">Quickstart</a><a href="https://mntnview-hack.durableintel.com/docs" target="_blank" rel="noopener">API</a><a href="https://mntnview-hack.durableintel.com/cookbooks" target="_blank" rel="noopener">Cookbooks</a><a href="https://mntnview-hack.durableintel.com/resources" target="_blank" rel="noopener">Resources</a>
+</div></footer>
+<noscript>Enable JavaScript to use the local checklist.</noscript>
+</main>
+<script>
+const phases=[
+ ['Setup','Pre-event checks','Verify that the laptop can reach the machine doing the work.',[
+ ['repo','Connect private GitHub workspace','Remote access verified for the repository.'],
+ ['python','Prepare the Python environment','Python 3.12, SQLite, HTTP and WebSocket libraries tested.'],
+ ['ai','Verify Claude access','Claude Code and the developer Console are accessible.'],
+ ['cloud','Prepare Azure hosting','Private Azure planner. Simulation compute remains optional.'],
+ ['awake','Check the Mac mini stays awake','Confirmed during setup. Keep the session running.'],
+ ['remote','Test remote access over a phone hotspot','Disconnect the laptop from home Wi-Fi, reconnect to the mini and open this planner.'],
+ ['pack','Pack for check-in','Photo ID, Luma QR code, laptop, charger and phone.']]],
+ ['Kickoff','Team and partner access','Use the latest organizer announcements for final rules and timing.',[
+ ['operator','Confirm one live operator','Use issue #2 to agree on the recorder, writer, budget and stop condition.'],
+ ['roster','Confirm the three-person roster','Check whether the founder counts separately from the two teammate entries.'],
+ ['access','Confirm your team access','Check GitHub, the planner and Azure in issue #3. Use your own Claude login.'],
+ ['durable','Collect Durable access','Find the endpoint, starter repository and credentials. Keep tokens out of Git.'],
+ ['rules','Record the judging and match rules','Verify the actual match clock and whether cloud hosting is required.'],
+ ['join','Verify New Atlantis in the console','Registration confirmed. Share access privately and run only one live controller.']]],
+ ['Build','10:30 AM–2:30 PM · Proposed plan','First prove one complete decision. Add complexity only after it works.',[
+ ['record','Save the live event stream','Verify sequence numbers persist after reconnect. The server keeps only a short history.'],
+ ['act','Confirm one safe action','Match an action to its receipt. A queued request alone does not prove success.'],
+ ['decide','Give the agent one repeatable goal','Choose one opportunity, check the budget and record the outcome.'],
+ ['recover','Demonstrate recovery','Resume interrupted work without repeating an order.']]],
+ ['Demo','2:30–3 PM · Suggested rehearsal','Leave time to submit before the 3 PM deadline.',[
+ ['evidence','Prepare a short walkthrough','Show one decision, its verified outcome and recovery from a delay.'],
+ ['backup','Prepare a fallback','Save a sanitized example in case the venue connection drops.'],
+ ['submit','Submit and verify receipt','Follow the announced procedure. Have logs ready for the judges.']]]
+];
+const all=phases.flatMap(p=>p[3]), key='spacesim.planner.20261212.v1';
+let done=new Set(['repo','python','ai','cloud','awake','join']), persistent=true;
+const el=id=>document.getElementById(id);
+try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved))done=new Set(saved.filter(id=>all.some(t=>t[0]===id)))}catch{persistent=false}
+const priority=[...all.slice(phases[0][3].length),...phases[0][3]];
+const upcoming=()=>priority.find(t=>!done.has(t[0]));
+function phaseIndex(){return Math.max(0,phases.findIndex(p=>p[3].includes(upcoming())))}
+let current=phaseIndex();
+function update(){
+ el('count').textContent=done.size+' / '+all.length+' done';
+ el('progress').max=all.length;el('progress').value=done.size;
+ el('next').textContent=upcoming()?.[1]||'Checklist complete';
+ el('jump').hidden=!upcoming();
+ el('storage').textContent=persistent?'Saved in this browser only · no team sync':'Session only · browser storage unavailable';
+ phases.forEach(([title,,,tasks],i)=>{
+ const button=el('tabs').children[i];button.setAttribute('aria-pressed',String(i===current));
+ button.querySelector('small').textContent=tasks.filter(t=>done.has(t[0])).length+'/'+tasks.length;
+ });
+}
+function select(i){
+ current=i;
+ const [,title,description,tasks]=phases[i];
+ el('phase').textContent=title;el('description').textContent=description;
+ el('tasks').replaceChildren();
+ for(const [id,name,detail] of tasks){
+ const label=document.createElement('label'),input=document.createElement('input'),text=document.createElement('span'),strong=document.createElement('strong'),note=document.createElement('span');
+ input.type='checkbox';input.id='task-'+id;input.checked=done.has(id);
+ strong.textContent=name;note.className='muted';note.textContent=detail;
+ text.append(strong,note);label.append(input,text);el('tasks').append(label);
+ input.onchange=()=>{if(input.checked)done.add(id);else done.delete(id);
+ try{localStorage.setItem(key,JSON.stringify([...done]));persistent=true}catch{persistent=false}update()};
+ }
+ update();
+}
+phases.forEach(([title],i)=>{const b=document.createElement('button');b.append(title,document.createElement('small'));b.onclick=()=>select(i);el('tabs').append(b)});
+el('jump').onclick=()=>{if(upcoming()){select(phaseIndex());el('task-'+upcoming()[0]).focus()}};
+select(current);
+</script>
+</body></html>
