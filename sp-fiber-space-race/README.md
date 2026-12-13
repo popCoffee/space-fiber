@@ -86,6 +86,8 @@ The following concepts are **not implemented** in this codebase and remain futur
 * Strict per-team data views
 
 
+-------------------------------------------------------------------------
+
 **space-fiber** is the project repository. See the [team log](docs/team-log.md) for project decisions and handoffs.
 
 Workspace for the [Systems of Intelligence hackathon](https://mntnview-hack.durableintel.com/). The organizers run the simulated world. build software that observes it, chooses a useful action, and verifies what happened.
