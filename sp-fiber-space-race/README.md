@@ -38,24 +38,7 @@ curl -fsSL -H "Authorization: Bearer \$SPACERACE_API_TOKEN" \
 * Runs completely offline and incurs zero match costs.
 * Requires **Python 3.11+** with no external packages.
 
-### Common Commands
 
-```bash
-# VM grammar check (prints OK)
-python3 tools/lint_vm.py flight_sw/ascent_v1.py step
-
-# Run nominal flight and print event timeline
-python3 tools/sim_ascent.py flight_sw/ascent_v1.py
-
-# Run nominal flight with a state table every 30 s
-python3 tools/sim_ascent.py flight_sw/ascent_v1.py --trace 30
-
-# Run dispersion sweep across 50 seeds (payloads 0 t and 13.5 t)
-python3 tools/sim_ascent.py flight_sw/ascent_v1.py --seeds 50
-
-# Run unit tests
-python3 -m unittest
-```
 ## How the Agent System Works
 
 ### Orchestration & Delegation
