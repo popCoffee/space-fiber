@@ -69,6 +69,18 @@ The following concepts are **not implemented** in this codebase and remain futur
 * Strict per-team data views
 
 
+### agents 
+
+- CEO agent: Sets high-level strategy, asks to investigate questions, and writes recommendations for ppl to review. It can delegate work to agents. (parallel)
+- CEO operator: Runs a faster loop that can place certain market orders. Its live mode is controlled separately; it does not handle flight operations.
+- Temporary agents: Take focused research or coding tasks. Coding agents can use separate Git worktrees to avoid overwriting one another’s changes.
+- R&D agent: Researches possible builds or new business ideas, then writes proposals. It does not send game orders.
+- Crisis agent: Watches fleet and financial signals and alerts the team when rules detect a problem.
+- Repairs agent: Can send repair orders in live mode.
+- Intern agent: Investigates capability gaps and warnings with low-cost next steps advice.
+- Spaceberg/data-service agent: Runs the team’s data service, handles listings and messages, and answers data queries.
+- Ground, lake, and mission tools: Collect data, store and serve it, and provide the software that connects plans to game actions.
+
 -------------------------------------------------------------------------
 
 **space-fiber** is the project repository. See the [team log](docs/team-log.md) for project decisions and handoffs.
