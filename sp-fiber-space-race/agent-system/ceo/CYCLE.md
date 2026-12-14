@@ -1,0 +1,1 @@
+Review the latest Space Race state and the last CEO brief. Summarize our cash, net economic value, rank, fleet health, revenue and the most important market changes. Recommend at most three next steps, each with evidence, estimated cost, expected benefit, uncertainty and a stop condition. If the evidence is weak or no opportunity  or risk then reconsider.
