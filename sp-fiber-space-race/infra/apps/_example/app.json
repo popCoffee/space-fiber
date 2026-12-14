@@ -1,0 +1,11 @@
+{
+  "description": "Copy this folder to infra/apps/<your-tool>/ and edit. Folder name = app name (spacefiber-<name>).",
+  "cpu": "0.5",
+  "memory": "1Gi",
+  "port": 0,
+  "command": ["/app/.venv/bin/python", "-m", "your_package"],
+  "env": {"LAKE_PUBLIC_URL": "http://spacefiber-lake"},
+  "secrets": ["SPACERACE_API_TOKEN", "LAKE_INTERNAL_KEY"],
+  "watch": ["your_package/"],
+  "replicas": 1
+}
