@@ -1,0 +1,3 @@
+# Space-fiber handoff
+
+ for current operational context only. Remove stale notes  ...
