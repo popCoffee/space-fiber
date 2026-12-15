@@ -81,7 +81,7 @@ The following concepts are **not implemented** in this codebase and remain futur
 - Spaceberg/data-service agent: Runs the team’s data service, handles listings and messages, and answers data queries.
 - Ground, lake, and mission tools: Collect data, store and serve it, and provide the software that connects plans to game actions.
 #### hack
-To stop its stations from wearing out, Swarmy exploited a game mechanic—folding worn stations into flat-pack "kits" and immediately redeploying them at full health for free
+To stop its stations from wearing out, can exploit a game mechanic thats folding worn stations into flat-pack "kits" and immediately redeploying them at full health for free
 
 -------------------------------------------------------------------------
 
